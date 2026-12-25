@@ -2967,110 +2967,113 @@ var MSPD=1;try{var sp0=localStorage.getItem("aq_spd");if(sp0!==null&&isFinite(+s
 try{applyTheme(localStorage.getItem("aq_th"))}catch(e){applyTheme()}</script>
 </head>
 <body>
-<!-- заставка при входе: плата → закат → Ламба → логотип. Источник: sorter/intro.html -->
+<!-- заставка при входе: детали собирают Ламбу → она едет по трассе и встаёт → логотип внизу. Источник: sorter/intro.html -->
 <style>
 #intro{position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
-#intro .in{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,62vh);transform:translateX(-50%);overflow:hidden}
-#intro canvas,#intro .sc{position:absolute;inset:0;width:100%;height:100%}
-#intro .sc{overflow:hidden}
-#intro .bd,#intro .bg,#intro .car,#intro .gl,#intro .lg,#intro .ic,#intro .fl{will-change:transform,opacity}
-#intro .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%}
-#intro .vg{position:absolute;inset:0;background:linear-gradient(#0a0418cc 0,#0a041800 34%,#0a041800 70%,#07040de6 100%)}
-#intro .car{position:absolute;left:12%;width:76%;bottom:15%;transform-origin:50% 60%;will-change:transform}
-#intro .car img{display:block;width:100%}
-#intro .car::before{content:"";position:absolute;left:2%;right:2%;bottom:-5%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#000d,#0000)}
-#intro .car img{position:relative}
-#intro .car .gl{position:absolute;left:-14%;right:-14%;top:20%;height:52%;opacity:0;background:radial-gradient(closest-side at 26.5% 42%,#ff2a3ca0,#ff003c00),radial-gradient(closest-side at 73.5% 42%,#ff2a3cd0,#ff003c00)}
-#intro .lg{position:absolute;left:0;right:0;top:11%;text-align:center;font-family:"Russo One","Arial Black",sans-serif;line-height:.92;text-transform:uppercase;transform-origin:50% 60%}
-#intro .lg b,#intro .lg i{display:block;font-weight:400;font-style:normal;transform:skewX(-9deg)}
-#intro .lg b{font-size:min(14.2vw,8.8vh);letter-spacing:.005em;background:linear-gradient(100deg,#fff0 42%,#fff 50%,#fff0 58%) 160% 0/260% 100% no-repeat,linear-gradient(#fff 8%,#ffe27a 40%,#ff8a2b 52%,#ff2f8e 66%,#ffb3ef 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .03em 0 #3a0636) drop-shadow(0 0 .16em #ff2fa8b0)}
-#intro .lg i{font-size:min(8vw,5vh);letter-spacing:.52em;margin:.3em -.52em 0 0;color:#eafcff;text-shadow:0 0 .12em #29e6ff,0 0 .5em #29e6ff,0 0 1.1em #0aa7ff}
-#intro .ic{position:absolute;left:0;top:0;width:min(11vw,6.8vh);aspect-ratio:1;margin:calc(min(11vw,6.8vh)/-2);opacity:0;color:var(--c);filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 13px var(--c))}
-#intro .ic svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-#intro .fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 0,#ffb6f1 22%,#ff2fa800 62%);opacity:0;pointer-events:none}
+#intro .z-in{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,62vh);transform:translateX(-50%);overflow:hidden}
+#intro canvas,#intro .z-sc,#intro .z-as{position:absolute;inset:0;width:100%;height:100%}
+#intro .z-sc{overflow:hidden}#intro .z-as{transform-origin:50% 57%}
+#intro .z-as,#intro .z-cr,#intro .z-hl,#intro .z-lg,#intro .z-pt,#intro .z-nm,#intro .z-fl{will-change:transform,opacity}
+/* кадр 9:16 закрывает экран целиком, фары привязаны к нему */
+#intro .z-fr{position:absolute;left:50%;top:50%;width:max(100%,100vh*9/16);aspect-ratio:9/16;transform:translate(-50%,-50%)}
+#intro .z-fr>img,#intro .z-fr>video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;border:0;border-radius:0}
+#intro .z-fr .z-hl{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(closest-side,#fff 0,#fff6cf 12%,#ffd98a66 32%,#ffb84d00 78%)}
+#intro .z-fr .z-h1{left:.4%;top:55.1%}#intro .z-fr .z-h2{left:24.8%;top:55.8%}
+#intro .z-vg{position:absolute;inset:0;background:linear-gradient(#0a041899 0,#0a041800 30%,#0a041800 70%,#07040df2 97%)}
+#intro .z-cr{position:absolute;left:50%;aspect-ratio:1100/438}
+#intro .z-cr img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:0;border:0;box-shadow:none;clip-path:none;mask:none;-webkit-mask:none;object-fit:fill}
+#intro .z-ln{position:absolute;inset:0;filter:drop-shadow(0 0 5px #b44dff);will-change:opacity}#intro .z-ln img{filter:brightness(1.5)}
+#intro .z-as .z-cr{width:88%;margin-left:-44%;top:49%}
+#intro .z-cr .z-sh{position:absolute;left:-4%;right:-4%;bottom:-12%;height:34%;border-radius:50%;background:radial-gradient(closest-side,#000e 30%,#0000)}
+#intro .z-as .z-cr .z-sh{bottom:-20%;height:48%;background:radial-gradient(closest-side,#ff3df055,#29e6ff22 60%,#0000)}
+#intro .z-cr .z-hl{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#fff 0,#fff6cf 12%,#ffd98a66 32%,#ffb84d00 78%)}
+#intro .z-cr .z-hl::after{content:"";position:absolute;left:-45%;right:-45%;top:49%;height:2.4%;border-radius:50%;background:radial-gradient(closest-side,#fff,#fff0)}
+#intro .z-cr .z-h1{left:-14.2%;top:-9.5%}#intro .z-cr .z-h2{left:16.8%;top:-5.5%}
+#intro .z-pt{position:absolute;left:0;top:0;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;opacity:0}
+#intro .z-pt::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,var(--c),#0000);opacity:.42}
+#intro .z-pt i{position:absolute;inset:0;background:url(media/intro_parts.webp) 0 0/500% 200% no-repeat}
+#intro .z-nm{position:absolute;left:0;right:0;top:37.2%;text-align:center;opacity:0;font:400 min(8.2vw,5vh)/1 "Russo One","Arial Black",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 .14em var(--c),0 0 .5em var(--c),0 0 1em var(--c)}
+#intro .z-sg{position:absolute;left:10%;right:10%;top:79%;display:flex;gap:1.6%}
+#intro .z-sg b{flex:1;height:min(2.2vw,1.35vh);background:#38255a;transform:skewX(-22deg);position:relative}
+#intro .z-sg b::after{content:"";position:absolute;inset:0;background:var(--c);box-shadow:0 0 10px var(--c);opacity:var(--o,0)}
+#intro .z-lg{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;font-family:"Russo One","Arial Black",sans-serif;line-height:.92;text-transform:uppercase;transform-origin:50% 40%}
+#intro .z-lg b,#intro .z-lg i{display:block;font-weight:400;font-style:normal;transform:skewX(-9deg)}
+#intro .z-lg b{font-size:min(14.6vw,9vh);background:linear-gradient(100deg,#fff0 42%,#fff 50%,#fff0 58%) 160% 0/260% 100% no-repeat,linear-gradient(#fff 8%,#ffe27a 40%,#ff8a2b 52%,#ff2f8e 66%,#ffb3ef 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .03em 0 #3a0636) drop-shadow(0 0 .16em #ff2fa8b0)}
+#intro .z-lg i{font-size:min(7.6vw,4.7vh);letter-spacing:.52em;margin:.28em -.52em 0 0;color:#eafcff;text-shadow:0 0 .12em #29e6ff,0 0 .5em #29e6ff,0 0 1.1em #0aa7ff}
+#intro .z-fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 57%,#fff 0,#ffe9c2 20%,#ff8ad855 48%,#ff2fa800 72%);opacity:0;pointer-events:none}
 </style>
-<div id="intro" role="img" aria-label="АвтоЗамес Квиз"><div class="in">
-<div class="sc"><img class="bg" alt="" src="media/intro_bg.webp"><canvas class="fx"></canvas><div class="vg"></div>
-<div class="car"><img alt="" src="media/intro_car.webp"><div class="gl"></div></div>
-<div class="lg"><b>АвтоЗамес</b><i>Квиз</i></div></div>
-<canvas class="bd"></canvas>
-<div class="fl"></div></div></div>
+<div id="intro" role="img" aria-label="АвтоЗамес Квиз"><div class="z-in">
+<div class="z-sc"><div class="z-fr"><img class="z-end" alt="" src="media/intro_end.webp"><video class="z-dr" muted playsinline preload="auto"></video><div class="z-hl z-h1"></div><div class="z-hl z-h2"></div></div><div class="z-vg"></div>
+<div class="z-lg"><b>АвтоЗамес</b><i>Квиз</i></div></div>
+<div class="z-as"><canvas class="z-bd"></canvas><div class="z-cr"><div class="z-sh"></div><div class="z-ln"><img alt="" src="media/intro_line.webp"><img alt="" src="media/intro_line.webp"></div><img class="z-rl" alt="" src="media/intro_car.webp"><div class="z-hl z-h1"></div><div class="z-hl z-h2"></div></div><div class="z-sg"></div></div>
+<div class="z-fl"></div></div></div>
 <script>
 (function(){
  const I=document.getElementById("intro"),S=I.firstElementChild,$=q=>S.querySelector(q);
  const gone=()=>I.remove();if(MSPD===0||matchMedia("(prefers-reduced-motion:reduce)").matches){gone();return}
  const W=S.clientWidth,H=S.clientHeight,D=Math.min(devicePixelRatio||1,2),C=["#ff3df0","#29e6ff","#ffd23d","#5dff8f","#ff5a3d","#a86bff"];
- const cx=q=>{const c=$(q);c.width=W*D;c.height=H*D;const x=c.getContext("2d");x.scale(D,D);return x},bx=cx(".bd"),fx=cx(".fx");
+ const cx=q=>{const c=$(q);c.width=W*D;c.height=H*D;const x=c.getContext("2d");x.scale(D,D);return x},bx=cx(".z-bd"),vd=$(".z-dr");
  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),out=v=>1-Math.pow(1-cl(v),3);
- /* иконки: шестерня, ключ, колесо, поршень, спидометр, молния, кубок, ключ зажигания */
- const IC=['<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.6"/>',
-  '<path d="M20.5 6.2a5 5 0 0 1-6.6 6L6.8 19.3a2 2 0 0 1-2.9-2.9l7.1-7.1a5 5 0 0 1 6-6.6L14 5.8l.6 3.4 3.4.6z"/>',
-  '<circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.6"/><path d="M12 5.8v4.6M12 13.6v4.6M5.8 12h4.6M13.6 12h4.6"/>',
-  '<path d="M6 3h12v9H6zM6 5.6h12M6 8.2h12M10.3 12v6.2M13.7 12v6.2"/><circle cx="12" cy="19.5" r="2.2"/>',
-  '<path d="M4 17.5a9.3 9.3 0 1 1 16 0M12 13.5l4.2-5M4.8 11l1.9.6M12 5.2v2M19.2 11l-1.9.6"/><circle cx="12" cy="14" r="1.4"/>',
-  '<path d="M13.5 2.5 5 13.5h6l-1.2 8L19 10.2h-6.2z"/>',
-  '<path d="M7.5 3.5h9v6a4.5 4.5 0 0 1-9 0zM7.5 5H4c0 3.4 1.2 5 3.7 5.3M16.5 5H20c0 3.4-1.2 5-3.7 5.3M12 14v3.5M8 20.5h8M9.5 17.5h5"/>',
-  '<circle cx="7.5" cy="12" r="4.3"/><path d="M11.8 12H21.5v3.6M17.6 12v2.8"/><circle cx="6.6" cy="12" r=".9"/>'];
- const P=[[.17,.2],[.5,.12],[.83,.2],[.13,.5],[.87,.5],[.17,.8],[.5,.88],[.83,.8]],ics=P.map((p,k)=>{const e=document.createElement("div");e.className="ic";e.style.setProperty("--c",C[k%6]);e.innerHTML='<svg viewBox="0 0 24 24">'+IC[k]+"</svg>";S.insertBefore(e,$(".fl"));return e});
- /* плата: дорожки с изломом под 45° сходятся к чипу */
- let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,R=Math.min(W*.17,H*.11),MX=W/2,MY=H/2;
+ /* детали: подпись, номер на листе, куда влетает (доли машины), цвет */
+ const PT=[["Подвеска",3,.61,.66,0],["Тормоза",4,.61,.74,4],["Колёса",5,.61,.74,2],["Двигатель",0,.85,.25,1],["Коробка передач",1,.79,.42,2],["Турбина",2,.88,.42,0],["Выхлоп",7,.96,.5,4],["Нитро",8,.74,.55,1],["Мозги",6,.26,.5,5],["Пилот",9,.5,.2,0]];
+ /* ход времени, секунды: детали → запуск → закат и вылет → логотип → рывок в меню */
+ const P0=.6,PS=.5,PL=1.05,N=PT.length,TI=P0+(N-1)*PS+PL,TS=TI+.6,DR=3.05,TL=TS+DR-.1,TX=TL+1.7,TE=TX+.45;
+ const hit=k=>P0+k*PS+PL-.06;
+ const pts=PT.map((p,k)=>{const e=document.createElement("div");e.className="z-pt";e.style.setProperty("--c",C[p[4]]);e.innerHTML=`<i style="background-position:${p[1]%5*25}% ${p[1]>4?100:0}%"></i>`;const n=document.createElement("div");n.className="z-nm";n.style.setProperty("--c",C[p[4]]);n.textContent=p[0];if(p[0].length>10)n.style.fontSize="min(6.6vw,4vh)";$(".z-as").append(e,n);const b=document.createElement("b");b.style.setProperty("--c",C[p[4]]);$(".z-sg").append(b);return {e,n,b}});
+ /* плата: дорожки с изломом под 45° сходятся к машине */
+ let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,MX=W/2,MY=H*.57,RX=W*.4,RY=H*.09;
  const len=p=>{let s=0;p.d=[0];for(let i=1;i<p.length;i++)p.d.push(s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));p.L=s;return p};
  const route=(x,y,a,b,v)=>{const dx=a-x,dy=b-y,m=Math.min(Math.abs(dx),Math.abs(dy)),sx=Math.sign(dx),sy=Math.sign(dy);
   return len(v?[[x,y],[x,y+(dy-sy*m)*.6],[x+sx*m,y+(dy-sy*m)*.6+sy*m],[a,b]]:[[x,y],[x+(dx-sx*m)*.6,y],[x+(dx-sx*m)*.6+sx*m,b],[a,b]])};
- const main=P.map((p,k)=>{const x=p[0]*W,y=p[1]*H,o=[-.55,0,.55][[0,1,2,1,1,0,1,2][k]]*R;return k===3||k===4?len([[x,y],[MX+(k===3?-R:R),y]]):route(x,y,MX+o,MY+(y<MY?-R:R),1)});
- const min=[];for(let k=0;k<54;k++){const s=k%4,o=(rnd()*1.7-.85)*R,q=rnd(),r=1.05+rnd()*.06;let a,b,x,y;
-  if(s<2){a=MX+o;b=MY+(s?R:-R)*r;x=q*W;y=s?H*(.62+rnd()*.42):H*(rnd()*.38)}else{a=MX+(s===2?-R:R)*r;b=MY+o;x=s===2?-6:W+6;y=H*(.08+q*.84)}min.push(route(x,y,a,b,s<2))}
+ const min=[];for(let k=0;k<60;k++){const s=k%4,q=rnd(),o=rnd()*1.8-.9;let a,b,x,y;
+  if(s<2){a=MX+o*RX;b=MY+(s?RY:-RY);x=q*W;y=s?H*(.74+rnd()*.3):H*rnd()*.4}else{a=MX+(s===2?-RX:RX);b=MY+o*RY;x=s===2?-6:W+6;y=H*(.1+q*.85)}min.push(route(x,y,a,b,s<2))}
  const part=(x,p,a,b)=>{a*=p.L;b*=p.L;if(b<=a)return;x.beginPath();let on=0;for(let i=1;i<p.length;i++){const u=p.d[i-1],v=p.d[i],l=v-u;if(!l||v<a||u>b)continue;const f=cl((a-u)/l),g=cl((b-u)/l),q=t=>[p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t];if(!on){x.moveTo(...q(f));on=1}x.lineTo(...q(g))}x.stroke()};
- function board(t){const x=bx;x.clearRect(0,0,W,H);const g=x.createRadialGradient(MX,MY,0,MX,MY,H*.62);g.addColorStop(0,"#2a0f45");g.addColorStop(.5,"#120821");g.addColorStop(1,"#07040d");x.fillStyle=g;x.fillRect(0,0,W,H);x.lineJoin="round";x.lineCap="round";
-  const v=out(t/.7);x.lineWidth=1.3;
-  min.forEach((p,k)=>{x.strokeStyle="#6a3d9c";x.globalAlpha=.5;part(x,p,1-v,1);x.fillStyle="#8a5ac4";if(v>.98){x.beginPath();x.arc(p[0][0],p[0][1],2.6,0,7);x.fill()}
-   const h=(t*1.25+k*.37)%1.5;if(t>.3){x.strokeStyle=C[k%6];x.globalAlpha=.95;part(x,p,cl(h-.16),cl(h))}});
-  x.globalCompositeOperation="lighter";main.forEach((p,k)=>{const f=out((t-.12-k*.045)/.62);x.strokeStyle=C[k%6];[[9,.13],[4.5,.3],[2,1]].forEach(([w,a])=>{x.lineWidth=w;x.globalAlpha=a;part(x,p,0,f)});
-   if(f>.02){let h=(t*1.7+k*.21)%1;x.strokeStyle="#fff";x.lineWidth=2.6;x.globalAlpha=1;part(x,p,cl(f<1?f-.12:h-.12),f<1?f:h)}});
-  x.globalCompositeOperation="source-over";x.globalAlpha=1;
-  /* чип */
-  const e=out(t/.35),r=R*(.7+.3*e),ch=cl((t-.55)/.5),pu=1+.03*Math.sin(t*22)*ch;x.save();x.translate(MX,MY);x.scale(pu,pu);x.globalAlpha=e;
-  x.fillStyle="#c9b8e6";for(let k=-4;k<=4;k++)for(const s of [-1,1]){x.fillRect(k*r*.2-r*.045,s*r-(s<0?r*.1:0),r*.09,r*.1);x.fillRect(s*r-(s<0?r*.1:0),k*r*.2-r*.045,r*.1,r*.09)}
-  x.shadowColor="#ff3df0";x.shadowBlur=34*ch+6;const q=x.createLinearGradient(-r,-r,r,r);q.addColorStop(0,"#3a2756");q.addColorStop(.5,"#160c26");q.addColorStop(1,"#2b1a44");x.fillStyle=q;x.beginPath();x.rect(-r,-r,2*r,2*r);x.fill();
-  x.lineWidth=2;x.strokeStyle="#ff6df5";x.globalAlpha=e*(.35+.65*ch);x.strokeRect(-r*.8,-r*.8,r*1.6,r*1.6);x.globalAlpha=e;
-  x.font=`${r*.84}px "Russo One","Arial Black",sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillStyle=ch>.05?"#fff":"#6d5591";x.shadowBlur=26*ch;x.fillText("V12",0,-r*.02);x.restore()}
- /* скорость: неоновые штрихи летят из точки схода */
- const VY=.505,st=Array.from({length:46},(_,k)=>({a:(k%2?.06:.94)*Math.PI+(rnd()-.5)*.55+(k%5?0:(rnd()-.5)*1.1),o:rnd(),v:.8+rnd()*1.3,c:C[k%6]}));
- function speed(t){const x=fx,k=cl(t/.15)*(t<.95?1:cl(1.3-t,0.18,1))+(t>TO?cl((t-TO)/.3)*.9:0);x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";x.lineCap="round";const M=Math.hypot(W,H)*.75;
-  for(const s of st){const u=(s.o+t*s.v*1.1)%1,a=u*u*M,b=Math.min(1,u+.1*k+.02);const e=b*b*M,cs=Math.cos(s.a),sn=Math.abs(Math.sin(s.a));x.globalAlpha=cl(u*2.2)*k*.8;x.strokeStyle=s.c;x.lineWidth=.6+u*3.4;x.beginPath();x.moveTo(MX+cs*a,H*VY+sn*a);x.lineTo(MX+cs*e,H*VY+sn*e);x.stroke()}
-  x.globalAlpha=1}
- /* ход времени: t0 — плата, t1 — открылся закат; t1 ждёт, пока догрузятся картинки */
- const TB=1.25,TO=2.35,TE=3.05,A=[];let t0=performance.now(),t1=0,rdy=0,raf=0,end=0,man=null;
- const an=(e,f,d,del,ease)=>{const a=e.animate(f,{duration:d*1000,delay:del*1000,easing:ease||"linear",fill:"both"});if(man!==null)a.pause();A.push(a);return a};
- const xy=k=>`translate(${P[k][0]*W}px,${P[k][1]*H}px)`,iw=()=>ics[0].offsetWidth;
- ics.forEach((e,k)=>an(e,[{opacity:0,transform:xy(k)+" scale(.2)"},{opacity:1,transform:xy(k)+" scale(1.35)",offset:.6},{opacity:1,transform:xy(k)+" scale(1)"}],.42,.1+k*.055,"ease-out"));
- function open(){const car=$(".car"),lg=$(".lg");
-  an($(".fl"),[{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(1)",offset:.35},{opacity:0,transform:"scale(1.7)"}],.55,0,"ease-out");
-  /* камера пролетает сквозь чип */
-  an($(".bd"),[{opacity:1,transform:"scale(1)"},{opacity:1,transform:"scale(2.1)",offset:.45},{opacity:0,transform:"scale(5)"}],.5,0,"cubic-bezier(.6,0,.8,.5)");
-  an($(".bg"),[{transform:"scale(1.5)"},{transform:"scale(1.08)",offset:.42,easing:"linear"},{transform:"scale(1.03)",offset:.77,easing:"ease-in"},{transform:"scale(1.75)"}],TE,0,"cubic-bezier(.1,.7,.3,1)");
-  an(car,[{transform:"translateY(95%) scale(2.5)"},{transform:"translateY(-7%) scale(.93)",offset:.72,easing:"ease-in-out"},{transform:"none"}],.8,.22,"cubic-bezier(.15,.7,.3,1)");
-  an($(".gl"),[{opacity:0},{opacity:1,offset:.2},{opacity:.45,offset:.55},{opacity:.4,offset:.85},{opacity:1}],1.55,.8);
-  an(lg,[{opacity:0,transform:"scale(2.7)"},{opacity:1,transform:"scale(.94)",offset:.7},{opacity:1,transform:"scale(1)"}],.4,.78,"cubic-bezier(.5,0,.9,.5)");
-  an(lg.firstChild,[{backgroundPosition:"160% 0,0 0"},{backgroundPosition:"-60% 0,0 0"}],.7,1.2,"ease-in-out");
-  an(S,[0,-6,5,-3,2,0].map((d,k)=>({transform:`translate(calc(-50% + ${d}px),${k%2?d:-d}px)`})),.28,1.05);
-  const n=ics.length,g=W*.86/n;ics.forEach((e,k)=>{const to=`translate(${W/2+(k-(n-1)/2)*g}px,${H*.925}px)`;
-   an(e,[{transform:xy(k)},{transform:to+" scale(.72)"}],.6,.12+k*.03,"cubic-bezier(.6,0,.2,1)");
-   an(e,[{transform:to+" scale(.72)"},{transform:to+" translateY(-22%) scale(1.02)",offset:.4},{transform:to+" scale(.72)"}],.36,1.15+k*.07,"ease-out").effect.updateTiming({fill:"forwards"});
-   an(e,[{opacity:1},{opacity:0}],.25,TO).effect.updateTiming({fill:"forwards"})});
-  /* газ в пол: к солнцу и в меню */
-  an(car,[{transform:"none"},{transform:"translateY(7%) scale(1.07)",offset:.25,easing:"cubic-bezier(.6,0,.8,.4)"},{transform:`translateY(-${H*.2}px) scale(.04)`}],TE-TO,TO,"ease-out").effect.updateTiming({fill:"forwards"});
-  an(lg,[{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.35)"}],.4,TO+.1,"ease-in").effect.updateTiming({fill:"forwards"});
-  an($(".fl"),[{opacity:0,transform:"translateY(8%) scale(.1)"},{opacity:.95,transform:"translateY(8%) scale(1.5)"}],.25,TE-.25,"ease-in").effect.updateTiming({fill:"forwards"});
-  if(man===null){setTimeout(()=>{try{Telegram.WebApp.HapticFeedback.impactOccurred("heavy")}catch(e){}},1050)}}
+ const st0=document.createElement("canvas");st0.width=W*D;st0.height=H*D;{const x=st0.getContext("2d");x.scale(D,D);const g=x.createRadialGradient(MX,MY,0,MX,MY,H*.6);g.addColorStop(0,"#3a145c");g.addColorStop(.5,"#150a26");g.addColorStop(1,"#07040d");x.fillStyle=g;x.fillRect(0,0,W,H);x.lineJoin=x.lineCap="round";x.lineWidth=1.3;x.globalAlpha=.6;min.forEach(p=>{x.strokeStyle="#6a3d9c";part(x,p,0,1);x.fillStyle="#8a5ac4";x.beginPath();x.arc(p[0][0],p[0][1],2.6,0,7);x.fill()})}
+ function board(t,s){const x=bx;x.globalCompositeOperation="source-over";x.globalAlpha=1;x.drawImage(st0,0,0,W,H);x.lineJoin=x.lineCap="round";x.globalCompositeOperation="lighter";
+  min.forEach((p,k)=>{const h=(t*1.15+k*.37)%1.5;x.strokeStyle=C[k%6];x.globalAlpha=.28;x.lineWidth=5;part(x,p,cl(h-.16),cl(h));x.globalAlpha=1;x.lineWidth=1.7;part(x,p,cl(h-.16),cl(h))});
+  /* кольца под машиной и волна, когда деталь встала */
+  const el=(r,c,w,a)=>{x.strokeStyle=c;x.lineWidth=w;x.globalAlpha=a;x.beginPath();x.ellipse(MX,MY+RY*.95,RX*r,RY*.62*r,0,0,7);x.stroke()};
+  el(1.04,C[0],1.6,.8);el(1.12,C[1],1,.45);
+  PT.forEach((p,k)=>{const u=(s-hit(k))/.55;if(u>0&&u<1){const X=W*(.06+.88*p[2]),Y=H*.49+W*.88*.398*p[3];x.strokeStyle=C[p[4]];for(const [w,a] of [[7,.25],[2.4,1]]){x.lineWidth=w;x.globalAlpha=a*(1-u);x.beginPath();x.arc(X,Y,W*(.03+.4*out(u)),0,7);x.stroke()}
+    for(let j=0;j<14;j++){const an=j*.449+k,r0=W*(.05+.3*out(u)),r1=r0+W*.07*(1-u);x.globalAlpha=1-u;x.lineWidth=2;x.beginPath();x.moveTo(X+Math.cos(an)*r0,Y+Math.sin(an)*r0);x.lineTo(X+Math.cos(an)*r1,Y+Math.sin(an)*r1);x.stroke()}}
+   pts[k].b.style.setProperty("--o",s>=hit(k)?1:0)})}
+ const A=[];let b0=performance.now(),t0=0,raf=0,end=0,man=null;
+ const an=(e,f,d,del,ease,fill)=>{const a=e.animate(f,{duration:d*1000,delay:del*1000,easing:ease||"linear",fill:fill||"both"});if(man!==null)a.pause();A.push(a);return a};
+ function start(){const as=$(".z-as"),a=as.querySelector(".z-cr"),fr=$(".z-fr"),lg=$(".z-lg"),fl=$(".z-fl"),cw=W*.88,ch=cw*.398,F="forwards";
+  an(a,[{opacity:0,transform:"scale(1.25)"},{opacity:1,transform:"none"}],.5,0,"cubic-bezier(.2,.7,.3,1)");
+  /* детали: выскочила крупно → подпись → нырнула в машину */
+  PT.forEach((p,k)=>{const {e,n}=pts[k],T=P0+k*PS,x=W*(k%2?.7:.3),y=H*.215,X=W*.06+cw*p[2],Y=H*.49+ch*p[3],s=k%2?1:-1,tr=(x,y,z,r)=>`translate(${x}px,${y}px) scale(${z}) rotate(${r}deg)`;
+   an(e,[{opacity:0,transform:tr(x+s*W*.45,y-H*.06,.5,s*50),easing:"cubic-bezier(.15,.8,.3,1)"},{opacity:1,transform:tr(x,y,1.08,0),offset:.26,easing:"ease-in-out"},{opacity:1,transform:tr(x,y,1,-s*4),offset:.6,easing:"cubic-bezier(.6,-.2,.9,.6)"},{opacity:1,transform:tr(X,Y,.3,-s*30),offset:.95},{opacity:0,transform:tr(X,Y,.1,-s*40)}],PL,T);
+   an(n,[{opacity:0,transform:"scale(1.7)"},{opacity:1,transform:"scale(1)",offset:.22},{opacity:1,transform:"scale(1)",offset:.82},{opacity:0,transform:"scale(.9)"}],PS+.02,T+.13,"ease-out");
+   an(a,[{transform:"none"},{transform:"translateY(1.2%) scale(1.035)",offset:.3},{transform:"none"}],.24,hit(k),"ease-out",F)});
+  /* контур наливается цветом снизу вверх с каждой деталью */
+  const kf=[{clipPath:"inset(100% 0 0 0)",offset:0}],L=TI-P0;PT.forEach((p,k)=>{const o=(hit(k)-P0)/L,lo=100-k*10,hi=90-k*10;kf.push({clipPath:`inset(${lo}% 0 0 0)`,offset:Math.min(.985,o)},{clipPath:`inset(${hi}% 0 0 0)`,offset:Math.min(1,o+.2/L)})});kf[kf.length-1].offset=1;
+  an($(".z-rl"),kf,L,P0);an($(".z-ln"),[{opacity:1},{opacity:0}],.3,TI+.05);
+  /* запуск: фары, без огня */
+  as.querySelectorAll(".z-hl").forEach(h=>an(h,[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1)",offset:.2},{opacity:.35,transform:"scale(.8)",offset:.38},{opacity:1,transform:"scale(1.15)",offset:.6},{opacity:1,transform:"scale(1.9)"}],.7,TI-.05));
+  an(as,[{opacity:1,transform:"none"},{opacity:1,transform:"scale(1.12)",offset:.55},{opacity:0,transform:"scale(1.7)"}],.5,TS-.28,"ease-in",F);
+  an(fl,[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1.1)",offset:.5},{opacity:0,transform:"scale(1.7)"}],.6,TS-.32,"ease-out",F);
+  /* заезд: видео, Ламба едет по трассе и встаёт в финальную позу; фары мигнули */
+  fr.querySelectorAll(".z-hl").forEach(h=>an(h,[{opacity:0,transform:"scale(.4)"},{opacity:.95,transform:"scale(1)",offset:.12},{opacity:.12,transform:"scale(.6)",offset:.3},{opacity:.95,transform:"scale(1.1)",offset:.42},{opacity:.3,transform:"scale(.7)",offset:.62},{opacity:.3,transform:"scale(.7)",offset:.78},{opacity:1,transform:"scale(3.4)"}],TE-TL,TL));
+  an(S,[0,-7,6,-4,3,0].map((d,k)=>({transform:`translate(calc(-50% + ${d}px),${k%2?d:-d}px)`})),.32,TL-.05,"linear",F);
+  an(lg,[{opacity:0,transform:"translateY(60%) scale(2.6)"},{opacity:1,transform:"scale(.94)",offset:.7},{opacity:1,transform:"none"}],.4,TL-.2,"cubic-bezier(.5,0,.9,.5)");
+  an(lg.firstChild,[{backgroundPosition:"160% 0,0 0"},{backgroundPosition:"-60% 0,0 0"}],.8,TL+.35,"ease-in-out");
+  /* вспышка фар и меню */
+  an(lg,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(70%) scale(1.5)"}],.3,TX+.18,"ease-in",F);
+  an(fl,[{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(2)"}],.26,TE-.26,"ease-in",F);
+  if(man===null){const hp=(s,t)=>setTimeout(()=>{if(!end)try{Telegram.WebApp.HapticFeedback.impactOccurred(s)}catch(e){}},t*1000);PT.forEach((p,k)=>hp("light",hit(k)));hp("heavy",TL)}}
+ /* видео не пошло — остаётся финальный кадр */
+ let go=0;const drive=s=>{if(go||s<TS-.3)return;go=1;if(vd.readyState<2){vd.style.display="none";return}vd.currentTime=0;const p=vd.play();if(p)p.catch(()=>vd.style.display="none")};
  function close(){if(end)return;end=1;const a=I.animate([{opacity:1},{opacity:0}],{duration:320,easing:"ease-out",fill:"forwards"});I.style.pointerEvents="none";a.onfinish=done;setTimeout(done,500)}
  function done(){cancelAnimationFrame(raf);gone()}
- function tick(){const n=performance.now(),t=(n-t0)/1000;if(!t1){board(t);if(t>TB&&rdy){t1=n;open()}else if(t>6)return close()}else{const u=(n-t1)/1000;speed(u);if(u>=TE)close()}
-  if(!end)raf=requestAnimationFrame(tick)}
- Promise.all([...S.querySelectorAll("img")].map(i=>i.decode?i.decode():new Promise(r=>i.onload=r))).then(()=>rdy=1,()=>rdy=-1).then(()=>{if(rdy<0){rdy=0;setTimeout(close,1300)}});
+ function tick(){const n=performance.now(),s=t0?(n-t0)/1000:0;if(!t0&&n-b0>7000)return close();if(s<TS+.3)board((n-b0)/1000,s);if(t0)drive(s);if(s>=TE)close();if(!end)raf=requestAnimationFrame(tick)}
+ const mov=()=>fetch("media/intro_drive.mp4").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{vd.onloadeddata=ok;vd.onerror=no;vd.src=URL.createObjectURL(b);vd.load();setTimeout(ok,1500)})).catch(()=>{vd.style.display="none"});
+ const pic=u=>{const i=new Image();i.src=u;return i.decode()};
+ mov();Promise.all([...[...S.querySelectorAll("img")].map(i=>i.decode()),pic("media/intro_parts.webp")]).then(()=>{if(!end&&man===null){t0=performance.now();start()}},()=>man===null&&setTimeout(close,900));
  I.addEventListener("click",e=>{e.stopPropagation();close()});
  /* проверка кадров: __intro(секунда) */
- window.__intro=s=>{cancelAnimationFrame(raf);man=s;if(s>=TB&&!t1){t1=1;open()}A.forEach(a=>a.pause());A.forEach((a,k)=>a.currentTime=(k<8?s:s-TB)*1000);board(Math.min(s,TB+.6));if(t1)speed(s-TB);return A.length};
+ window.__introT={end:TE,marks:[[0,"Плата и контур Ламбы"],...PT.map((p,k)=>[P0+k*PS,p[0]]),[TI,"Запуск, фары"],[TS,"Едет по трассе к нам"],[TL-.2,"Логотип внизу"],[TX,"Вспышка фар и меню"]]};
+ window.__intro=s=>{cancelAnimationFrame(raf);if(man===null){man=s;if(!t0){t0=1;start()}A.forEach(a=>a.pause())}A.forEach(a=>a.currentTime=s*1000);if(s<TS+.35)board(s+.4,s);if(vd.readyState>0){vd.pause();const v=cl(s-TS+.3,0,DR);if(Math.abs(vd.currentTime-v)>.012&&!vd.seeking)vd.currentTime=v}};
  raf=requestAnimationFrame(tick);
 })();
 </script>
