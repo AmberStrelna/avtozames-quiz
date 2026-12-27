@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="АвтоЗамес">
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});addEventListener("appinstalled",function(){window.__bip=null;try{localStorage.setItem("aq_inst","done")}catch(e){}})</script>
-<script>window.__iv=fetch("media/intro2.mp4",{priority:"high"}).then(function(r){return r.ok?r.blob():null}).catch(function(){return null})</script>
+<script>window.__iv=fetch("media/intro3.mp4",{priority:"high"}).then(function(r){return r.ok?r.blob():null}).catch(function(){return null})</script>
 <script>if(/tgWebApp/.test(location.hash)){var s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";document.head.appendChild(s)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Russo+One&family=Exo+2:ital,wght@0,500;0,700;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -2975,7 +2975,7 @@ var MSPD=1;try{var sp0=localStorage.getItem("aq_spd");if(sp0!==null&&isFinite(+s
 try{applyTheme(localStorage.getItem("aq_th"))}catch(e){applyTheme()}</script>
 </head>
 <body>
-<!-- заставка при входе: Ламба едет по трассе и встаёт → логотип → меню. Ролик показываем, только когда он загружен целиком -->
+<!-- заставка при входе: Ламба едет по трассе и встаёт, надпись в самом ролике → меню. Ролик показываем, только когда он загружен целиком -->
 <style>
 #intro{position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #intro .z-in{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,62vh);transform:translateX(-50%);overflow:hidden}
@@ -2983,27 +2983,19 @@ try{applyTheme(localStorage.getItem("aq_th"))}catch(e){applyTheme()}</script>
 #intro .z-fr video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;border:0;border-radius:0}
 #intro .z-hl{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(closest-side,#fff 0,#fff6cf 12%,#ffd98a66 32%,#ffb84d00 78%)}
 #intro .z-h1{left:.4%;top:55.1%}#intro .z-h2{left:24.8%;top:55.8%}
-#intro .z-vg{position:absolute;inset:0;background:linear-gradient(#0a041899 0,#0a041800 30%,#0a041800 70%,#07040df2 97%)}
-#intro .z-lg{opacity:0;will-change:transform,opacity}
-#intro .z-lg,#intro .z-pt,#intro .z-nm,#intro .z-fl{will-change:transform,opacity}
-#intro .z-lg{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;font-family:"Russo One","Arial Black",sans-serif;line-height:.92;text-transform:uppercase;transform-origin:50% 40%}
-#intro .z-lg b,#intro .z-lg i{display:block;font-weight:400;font-style:normal;transform:skewX(-9deg)}
-#intro .z-lg b{font-size:min(14.6vw,9vh);background:linear-gradient(100deg,#fff0 42%,#fff 50%,#fff0 58%) 160% 0/260% 100% no-repeat,linear-gradient(#fff 8%,#ffe27a 40%,#ff8a2b 52%,#ff2f8e 66%,#ffb3ef 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .03em 0 #3a0636) drop-shadow(0 0 .16em #ff2fa8b0)}
-#intro .z-lg i{font-size:min(7.6vw,4.7vh);letter-spacing:.52em;margin:.28em -.52em 0 0;color:#eafcff;text-shadow:0 0 .12em #29e6ff,0 0 .5em #29e6ff,0 0 1.1em #0aa7ff}
+#intro .z-vg{position:absolute;inset:0;background:linear-gradient(#0a041800 70%,#07040dcc 100%)}
 </style>
-<div id="intro" role="img" aria-label="АвтоЗамес Квиз"><div class="z-in"><div class="z-fr"><video muted playsinline preload="auto"></video><div class="z-hl z-h1"></div><div class="z-hl z-h2"></div></div><div class="z-vg"></div><div class="z-lg"><b>АвтоЗамес</b><i>Квиз</i></div></div></div>
+<div id="intro" role="img" aria-label="АвтоЗамес Квиз"><div class="z-in"><div class="z-fr"><video muted playsinline preload="auto"></video><div class="z-hl z-h1"></div><div class="z-hl z-h2"></div></div><div class="z-vg"></div></div></div>
 <script>
 (function(){
- const I=document.getElementById("intro"),$=q=>I.querySelector(q),vd=$("video"),fr=$(".z-fr"),lg=$(".z-lg");
+ const I=document.getElementById("intro"),$=q=>I.querySelector(q),vd=$("video"),fr=$(".z-fr");
  if(MSPD===0||!window.__iv||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}
- /* TL логотип, TE вход в меню; WAIT сколько ждём загрузку, потом сразу игра */
+ /* TL фары мигают, TE вход в меню; WAIT сколько ждём загрузку, потом сразу игра */
  const TL=2.95,TE=4.45,WAIT=3500;let end=0,on=0;
  const an=(e,f,d,del,ease)=>e.animate(f,{duration:d*1e3,delay:del*1e3,easing:ease||"linear",fill:"both"});
  function close(){if(end)return;end=1;I.style.pointerEvents="none";const d=()=>I.remove();I.animate([{opacity:1},{opacity:0}],{duration:350,easing:"ease-out",fill:"forwards"}).onfinish=d;setTimeout(d,600)}
  function go(){if(on||end)return;on=1;
   an(fr,[{opacity:0},{opacity:1}],.5,0,"ease-out");
-  an(lg,[{opacity:0,transform:"translateY(60%) scale(2.6)"},{opacity:1,transform:"scale(.94)",offset:.7},{opacity:1,transform:"none"}],.4,TL-.2,"cubic-bezier(.5,0,.9,.5)");
-  an(lg.firstChild,[{backgroundPosition:"160% 0,0 0"},{backgroundPosition:"-60% 0,0 0"}],.8,TL+.3,"ease-in-out");
   I.querySelectorAll(".z-hl").forEach(h=>an(h,[{opacity:0,transform:"scale(.4)"},{opacity:.95,transform:"scale(1)",offset:.12},{opacity:.12,transform:"scale(.6)",offset:.3},{opacity:.95,transform:"scale(1.1)",offset:.42},{opacity:.3,transform:"scale(.7)",offset:.62},{opacity:.3,transform:"scale(.7)",offset:.78},{opacity:1,transform:"scale(3.4)"}],TE-TL,TL));
   setTimeout(()=>{if(!end)try{Telegram.WebApp.HapticFeedback.impactOccurred("heavy")}catch(e){}},TL*1e3);
   setTimeout(close,TE*1e3)}
