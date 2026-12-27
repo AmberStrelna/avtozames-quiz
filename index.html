@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>АвтоЗамес Квиз</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#121016">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="АвтоЗамес">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});addEventListener("appinstalled",function(){window.__bip=null;try{localStorage.setItem("aq_inst","done")}catch(e){}})</script>
+<script>window.__iv=fetch("media/intro2.mp4",{priority:"high"}).then(function(r){return r.ok?r.blob():null}).catch(function(){return null})</script>
 <script>if(/tgWebApp/.test(location.hash)){var s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";document.head.appendChild(s)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Russo+One&family=Exo+2:ital,wght@0,500;0,700;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -2967,114 +2975,41 @@ var MSPD=1;try{var sp0=localStorage.getItem("aq_spd");if(sp0!==null&&isFinite(+s
 try{applyTheme(localStorage.getItem("aq_th"))}catch(e){applyTheme()}</script>
 </head>
 <body>
-<!-- заставка при входе: детали собирают Ламбу → она едет по трассе и встаёт → логотип внизу. Источник: sorter/intro.html -->
+<!-- заставка при входе: Ламба едет по трассе и встаёт → логотип → меню. Ролик показываем, только когда он загружен целиком -->
 <style>
 #intro{position:fixed;inset:0;z-index:99999;background:#07040d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #intro .z-in{position:absolute;top:0;bottom:0;left:50%;width:min(100vw,62vh);transform:translateX(-50%);overflow:hidden}
-#intro canvas,#intro .z-sc,#intro .z-as{position:absolute;inset:0;width:100%;height:100%}
-#intro .z-sc{overflow:hidden}#intro .z-as{transform-origin:50% 57%}
-#intro .z-as,#intro .z-cr,#intro .z-hl,#intro .z-lg,#intro .z-pt,#intro .z-nm,#intro .z-fl{will-change:transform,opacity}
-/* кадр 9:16 закрывает экран целиком, фары привязаны к нему */
-#intro .z-fr{position:absolute;left:50%;top:50%;width:max(100%,100vh*9/16);aspect-ratio:9/16;transform:translate(-50%,-50%)}
-#intro .z-fr>img,#intro .z-fr>video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;border:0;border-radius:0}
-#intro .z-fr .z-hl{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(closest-side,#fff 0,#fff6cf 12%,#ffd98a66 32%,#ffb84d00 78%)}
-#intro .z-fr .z-h1{left:.4%;top:55.1%}#intro .z-fr .z-h2{left:24.8%;top:55.8%}
+#intro .z-fr{position:absolute;left:50%;top:50%;width:max(100%,100vh*9/16);aspect-ratio:9/16;transform:translate(-50%,-50%);opacity:0}
+#intro .z-fr video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;border:0;border-radius:0}
+#intro .z-hl{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(closest-side,#fff 0,#fff6cf 12%,#ffd98a66 32%,#ffb84d00 78%)}
+#intro .z-h1{left:.4%;top:55.1%}#intro .z-h2{left:24.8%;top:55.8%}
 #intro .z-vg{position:absolute;inset:0;background:linear-gradient(#0a041899 0,#0a041800 30%,#0a041800 70%,#07040df2 97%)}
-#intro .z-cr{position:absolute;left:50%;aspect-ratio:1100/438}
-#intro .z-cr img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:0;border:0;box-shadow:none;clip-path:none;mask:none;-webkit-mask:none;object-fit:fill}
-#intro .z-ln{position:absolute;inset:0;filter:drop-shadow(0 0 5px #b44dff);will-change:opacity}#intro .z-ln img{filter:brightness(1.5)}
-#intro .z-as .z-cr{width:88%;margin-left:-44%;top:49%}
-#intro .z-cr .z-sh{position:absolute;left:-4%;right:-4%;bottom:-12%;height:34%;border-radius:50%;background:radial-gradient(closest-side,#000e 30%,#0000)}
-#intro .z-as .z-cr .z-sh{bottom:-20%;height:48%;background:radial-gradient(closest-side,#ff3df055,#29e6ff22 60%,#0000)}
-#intro .z-cr .z-hl{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;opacity:0;background:radial-gradient(closest-side,#fff 0,#fff6cf 12%,#ffd98a66 32%,#ffb84d00 78%)}
-#intro .z-cr .z-hl::after{content:"";position:absolute;left:-45%;right:-45%;top:49%;height:2.4%;border-radius:50%;background:radial-gradient(closest-side,#fff,#fff0)}
-#intro .z-cr .z-h1{left:-14.2%;top:-9.5%}#intro .z-cr .z-h2{left:16.8%;top:-5.5%}
-#intro .z-pt{position:absolute;left:0;top:0;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;opacity:0}
-#intro .z-pt::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,var(--c),#0000);opacity:.42}
-#intro .z-pt i{position:absolute;inset:0;background:url(media/intro_parts.webp) 0 0/500% 200% no-repeat}
-#intro .z-nm{position:absolute;left:0;right:0;top:37.2%;text-align:center;opacity:0;font:400 min(8.2vw,5vh)/1 "Russo One","Arial Black",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 0 .14em var(--c),0 0 .5em var(--c),0 0 1em var(--c)}
-#intro .z-sg{position:absolute;left:10%;right:10%;top:79%;display:flex;gap:1.6%}
-#intro .z-sg b{flex:1;height:min(2.2vw,1.35vh);background:#38255a;transform:skewX(-22deg);position:relative}
-#intro .z-sg b::after{content:"";position:absolute;inset:0;background:var(--c);box-shadow:0 0 10px var(--c);opacity:var(--o,0)}
+#intro .z-lg{opacity:0;will-change:transform,opacity}
+#intro .z-lg,#intro .z-pt,#intro .z-nm,#intro .z-fl{will-change:transform,opacity}
 #intro .z-lg{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;font-family:"Russo One","Arial Black",sans-serif;line-height:.92;text-transform:uppercase;transform-origin:50% 40%}
 #intro .z-lg b,#intro .z-lg i{display:block;font-weight:400;font-style:normal;transform:skewX(-9deg)}
 #intro .z-lg b{font-size:min(14.6vw,9vh);background:linear-gradient(100deg,#fff0 42%,#fff 50%,#fff0 58%) 160% 0/260% 100% no-repeat,linear-gradient(#fff 8%,#ffe27a 40%,#ff8a2b 52%,#ff2f8e 66%,#ffb3ef 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .03em 0 #3a0636) drop-shadow(0 0 .16em #ff2fa8b0)}
 #intro .z-lg i{font-size:min(7.6vw,4.7vh);letter-spacing:.52em;margin:.28em -.52em 0 0;color:#eafcff;text-shadow:0 0 .12em #29e6ff,0 0 .5em #29e6ff,0 0 1.1em #0aa7ff}
-#intro .z-fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 57%,#fff 0,#ffe9c2 20%,#ff8ad855 48%,#ff2fa800 72%);opacity:0;pointer-events:none}
 </style>
-<div id="intro" role="img" aria-label="АвтоЗамес Квиз"><div class="z-in">
-<div class="z-sc"><div class="z-fr"><img class="z-end" alt="" src="media/intro_end.webp"><video class="z-dr" muted playsinline preload="auto"></video><div class="z-hl z-h1"></div><div class="z-hl z-h2"></div></div><div class="z-vg"></div>
-<div class="z-lg"><b>АвтоЗамес</b><i>Квиз</i></div></div>
-<div class="z-as"><canvas class="z-bd"></canvas><div class="z-cr"><div class="z-sh"></div><div class="z-ln"><img alt="" src="media/intro_line.webp"><img alt="" src="media/intro_line.webp"></div><img class="z-rl" alt="" src="media/intro_car.webp"><div class="z-hl z-h1"></div><div class="z-hl z-h2"></div></div><div class="z-sg"></div></div>
-<div class="z-fl"></div></div></div>
+<div id="intro" role="img" aria-label="АвтоЗамес Квиз"><div class="z-in"><div class="z-fr"><video muted playsinline preload="auto"></video><div class="z-hl z-h1"></div><div class="z-hl z-h2"></div></div><div class="z-vg"></div><div class="z-lg"><b>АвтоЗамес</b><i>Квиз</i></div></div></div>
 <script>
 (function(){
- const I=document.getElementById("intro"),S=I.firstElementChild,$=q=>S.querySelector(q);
- const gone=()=>I.remove();if(MSPD===0||matchMedia("(prefers-reduced-motion:reduce)").matches){gone();return}
- const W=S.clientWidth,H=S.clientHeight,D=Math.min(devicePixelRatio||1,2),C=["#ff3df0","#29e6ff","#ffd23d","#5dff8f","#ff5a3d","#a86bff"];
- const cx=q=>{const c=$(q);c.width=W*D;c.height=H*D;const x=c.getContext("2d");x.scale(D,D);return x},bx=cx(".z-bd"),vd=$(".z-dr");
- const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),out=v=>1-Math.pow(1-cl(v),3);
- /* детали: подпись, номер на листе, куда влетает (доли машины), цвет */
- const PT=[["Подвеска",3,.61,.66,0],["Тормоза",4,.61,.74,4],["Колёса",5,.61,.74,2],["Двигатель",0,.85,.25,1],["Коробка передач",1,.79,.42,2],["Турбина",2,.88,.42,0],["Выхлоп",7,.96,.5,4],["Нитро",8,.74,.55,1],["Мозги",6,.26,.5,5],["Пилот",9,.5,.2,0]];
- /* ход времени, секунды: детали → запуск → закат и вылет → логотип → рывок в меню */
- const P0=.6,PS=.5,PL=1.05,N=PT.length,TI=P0+(N-1)*PS+PL,TS=TI+.6,DR=3.05,TL=TS+DR-.1,TX=TL+1.7,TE=TX+.45;
- const hit=k=>P0+k*PS+PL-.06;
- const pts=PT.map((p,k)=>{const e=document.createElement("div");e.className="z-pt";e.style.setProperty("--c",C[p[4]]);e.innerHTML=`<i style="background-position:${p[1]%5*25}% ${p[1]>4?100:0}%"></i>`;const n=document.createElement("div");n.className="z-nm";n.style.setProperty("--c",C[p[4]]);n.textContent=p[0];if(p[0].length>10)n.style.fontSize="min(6.6vw,4vh)";$(".z-as").append(e,n);const b=document.createElement("b");b.style.setProperty("--c",C[p[4]]);$(".z-sg").append(b);return {e,n,b}});
- /* плата: дорожки с изломом под 45° сходятся к машине */
- let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,MX=W/2,MY=H*.57,RX=W*.4,RY=H*.09;
- const len=p=>{let s=0;p.d=[0];for(let i=1;i<p.length;i++)p.d.push(s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));p.L=s;return p};
- const route=(x,y,a,b,v)=>{const dx=a-x,dy=b-y,m=Math.min(Math.abs(dx),Math.abs(dy)),sx=Math.sign(dx),sy=Math.sign(dy);
-  return len(v?[[x,y],[x,y+(dy-sy*m)*.6],[x+sx*m,y+(dy-sy*m)*.6+sy*m],[a,b]]:[[x,y],[x+(dx-sx*m)*.6,y],[x+(dx-sx*m)*.6+sx*m,b],[a,b]])};
- const min=[];for(let k=0;k<60;k++){const s=k%4,q=rnd(),o=rnd()*1.8-.9;let a,b,x,y;
-  if(s<2){a=MX+o*RX;b=MY+(s?RY:-RY);x=q*W;y=s?H*(.74+rnd()*.3):H*rnd()*.4}else{a=MX+(s===2?-RX:RX);b=MY+o*RY;x=s===2?-6:W+6;y=H*(.1+q*.85)}min.push(route(x,y,a,b,s<2))}
- const part=(x,p,a,b)=>{a*=p.L;b*=p.L;if(b<=a)return;x.beginPath();let on=0;for(let i=1;i<p.length;i++){const u=p.d[i-1],v=p.d[i],l=v-u;if(!l||v<a||u>b)continue;const f=cl((a-u)/l),g=cl((b-u)/l),q=t=>[p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t];if(!on){x.moveTo(...q(f));on=1}x.lineTo(...q(g))}x.stroke()};
- const st0=document.createElement("canvas");st0.width=W*D;st0.height=H*D;{const x=st0.getContext("2d");x.scale(D,D);const g=x.createRadialGradient(MX,MY,0,MX,MY,H*.6);g.addColorStop(0,"#3a145c");g.addColorStop(.5,"#150a26");g.addColorStop(1,"#07040d");x.fillStyle=g;x.fillRect(0,0,W,H);x.lineJoin=x.lineCap="round";x.lineWidth=1.3;x.globalAlpha=.6;min.forEach(p=>{x.strokeStyle="#6a3d9c";part(x,p,0,1);x.fillStyle="#8a5ac4";x.beginPath();x.arc(p[0][0],p[0][1],2.6,0,7);x.fill()})}
- function board(t,s){const x=bx;x.globalCompositeOperation="source-over";x.globalAlpha=1;x.drawImage(st0,0,0,W,H);x.lineJoin=x.lineCap="round";x.globalCompositeOperation="lighter";
-  min.forEach((p,k)=>{const h=(t*1.15+k*.37)%1.5;x.strokeStyle=C[k%6];x.globalAlpha=.28;x.lineWidth=5;part(x,p,cl(h-.16),cl(h));x.globalAlpha=1;x.lineWidth=1.7;part(x,p,cl(h-.16),cl(h))});
-  /* кольца под машиной и волна, когда деталь встала */
-  const el=(r,c,w,a)=>{x.strokeStyle=c;x.lineWidth=w;x.globalAlpha=a;x.beginPath();x.ellipse(MX,MY+RY*.95,RX*r,RY*.62*r,0,0,7);x.stroke()};
-  el(1.04,C[0],1.6,.8);el(1.12,C[1],1,.45);
-  PT.forEach((p,k)=>{const u=(s-hit(k))/.55;if(u>0&&u<1){const X=W*(.06+.88*p[2]),Y=H*.49+W*.88*.398*p[3];x.strokeStyle=C[p[4]];for(const [w,a] of [[7,.25],[2.4,1]]){x.lineWidth=w;x.globalAlpha=a*(1-u);x.beginPath();x.arc(X,Y,W*(.03+.4*out(u)),0,7);x.stroke()}
-    for(let j=0;j<14;j++){const an=j*.449+k,r0=W*(.05+.3*out(u)),r1=r0+W*.07*(1-u);x.globalAlpha=1-u;x.lineWidth=2;x.beginPath();x.moveTo(X+Math.cos(an)*r0,Y+Math.sin(an)*r0);x.lineTo(X+Math.cos(an)*r1,Y+Math.sin(an)*r1);x.stroke()}}
-   pts[k].b.style.setProperty("--o",s>=hit(k)?1:0)})}
- const A=[];let b0=performance.now(),t0=0,raf=0,end=0,man=null;
- const an=(e,f,d,del,ease,fill)=>{const a=e.animate(f,{duration:d*1000,delay:del*1000,easing:ease||"linear",fill:fill||"both"});if(man!==null)a.pause();A.push(a);return a};
- function start(){const as=$(".z-as"),a=as.querySelector(".z-cr"),fr=$(".z-fr"),lg=$(".z-lg"),fl=$(".z-fl"),cw=W*.88,ch=cw*.398,F="forwards";
-  an(a,[{opacity:0,transform:"scale(1.25)"},{opacity:1,transform:"none"}],.5,0,"cubic-bezier(.2,.7,.3,1)");
-  /* детали: выскочила крупно → подпись → нырнула в машину */
-  PT.forEach((p,k)=>{const {e,n}=pts[k],T=P0+k*PS,x=W*(k%2?.7:.3),y=H*.215,X=W*.06+cw*p[2],Y=H*.49+ch*p[3],s=k%2?1:-1,tr=(x,y,z,r)=>`translate(${x}px,${y}px) scale(${z}) rotate(${r}deg)`;
-   an(e,[{opacity:0,transform:tr(x+s*W*.45,y-H*.06,.5,s*50),easing:"cubic-bezier(.15,.8,.3,1)"},{opacity:1,transform:tr(x,y,1.08,0),offset:.26,easing:"ease-in-out"},{opacity:1,transform:tr(x,y,1,-s*4),offset:.6,easing:"cubic-bezier(.6,-.2,.9,.6)"},{opacity:1,transform:tr(X,Y,.3,-s*30),offset:.95},{opacity:0,transform:tr(X,Y,.1,-s*40)}],PL,T);
-   an(n,[{opacity:0,transform:"scale(1.7)"},{opacity:1,transform:"scale(1)",offset:.22},{opacity:1,transform:"scale(1)",offset:.82},{opacity:0,transform:"scale(.9)"}],PS+.02,T+.13,"ease-out");
-   an(a,[{transform:"none"},{transform:"translateY(1.2%) scale(1.035)",offset:.3},{transform:"none"}],.24,hit(k),"ease-out",F)});
-  /* контур наливается цветом снизу вверх с каждой деталью */
-  const kf=[{clipPath:"inset(100% 0 0 0)",offset:0}],L=TI-P0;PT.forEach((p,k)=>{const o=(hit(k)-P0)/L,lo=100-k*10,hi=90-k*10;kf.push({clipPath:`inset(${lo}% 0 0 0)`,offset:Math.min(.985,o)},{clipPath:`inset(${hi}% 0 0 0)`,offset:Math.min(1,o+.2/L)})});kf[kf.length-1].offset=1;
-  an($(".z-rl"),kf,L,P0);an($(".z-ln"),[{opacity:1},{opacity:0}],.3,TI+.05);
-  /* запуск: фары, без огня */
-  as.querySelectorAll(".z-hl").forEach(h=>an(h,[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1)",offset:.2},{opacity:.35,transform:"scale(.8)",offset:.38},{opacity:1,transform:"scale(1.15)",offset:.6},{opacity:1,transform:"scale(1.9)"}],.7,TI-.05));
-  an(as,[{opacity:1,transform:"none"},{opacity:1,transform:"scale(1.12)",offset:.55},{opacity:0,transform:"scale(1.7)"}],.5,TS-.28,"ease-in",F);
-  an(fl,[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1.1)",offset:.5},{opacity:0,transform:"scale(1.7)"}],.6,TS-.32,"ease-out",F);
-  /* заезд: видео, Ламба едет по трассе и встаёт в финальную позу; фары мигнули */
-  fr.querySelectorAll(".z-hl").forEach(h=>an(h,[{opacity:0,transform:"scale(.4)"},{opacity:.95,transform:"scale(1)",offset:.12},{opacity:.12,transform:"scale(.6)",offset:.3},{opacity:.95,transform:"scale(1.1)",offset:.42},{opacity:.3,transform:"scale(.7)",offset:.62},{opacity:.3,transform:"scale(.7)",offset:.78},{opacity:1,transform:"scale(3.4)"}],TE-TL,TL));
-  an(S,[0,-7,6,-4,3,0].map((d,k)=>({transform:`translate(calc(-50% + ${d}px),${k%2?d:-d}px)`})),.32,TL-.05,"linear",F);
+ const I=document.getElementById("intro"),$=q=>I.querySelector(q),vd=$("video"),fr=$(".z-fr"),lg=$(".z-lg");
+ if(MSPD===0||!window.__iv||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}
+ /* TL логотип, TE вход в меню; WAIT сколько ждём загрузку, потом сразу игра */
+ const TL=2.95,TE=4.45,WAIT=3500;let end=0,on=0;
+ const an=(e,f,d,del,ease)=>e.animate(f,{duration:d*1e3,delay:del*1e3,easing:ease||"linear",fill:"both"});
+ function close(){if(end)return;end=1;I.style.pointerEvents="none";const d=()=>I.remove();I.animate([{opacity:1},{opacity:0}],{duration:350,easing:"ease-out",fill:"forwards"}).onfinish=d;setTimeout(d,600)}
+ function go(){if(on||end)return;on=1;
+  an(fr,[{opacity:0},{opacity:1}],.5,0,"ease-out");
   an(lg,[{opacity:0,transform:"translateY(60%) scale(2.6)"},{opacity:1,transform:"scale(.94)",offset:.7},{opacity:1,transform:"none"}],.4,TL-.2,"cubic-bezier(.5,0,.9,.5)");
-  an(lg.firstChild,[{backgroundPosition:"160% 0,0 0"},{backgroundPosition:"-60% 0,0 0"}],.8,TL+.35,"ease-in-out");
-  /* вспышка фар и меню */
-  an(lg,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(70%) scale(1.5)"}],.3,TX+.18,"ease-in",F);
-  an(fl,[{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(2)"}],.26,TE-.26,"ease-in",F);
-  if(man===null){const hp=(s,t)=>setTimeout(()=>{if(!end)try{Telegram.WebApp.HapticFeedback.impactOccurred(s)}catch(e){}},t*1000);PT.forEach((p,k)=>hp("light",hit(k)));hp("heavy",TL)}}
- /* видео не пошло — остаётся финальный кадр */
- let go=0;const drive=s=>{if(go||s<TS-.3)return;go=1;if(vd.readyState<2){vd.style.display="none";return}vd.currentTime=0;const p=vd.play();if(p)p.catch(()=>vd.style.display="none")};
- function close(){if(end)return;end=1;const a=I.animate([{opacity:1},{opacity:0}],{duration:320,easing:"ease-out",fill:"forwards"});I.style.pointerEvents="none";a.onfinish=done;setTimeout(done,500)}
- function done(){cancelAnimationFrame(raf);gone()}
- function tick(){const n=performance.now(),s=t0?(n-t0)/1000:0;if(!t0&&n-b0>7000)return close();if(s<TS+.3)board((n-b0)/1000,s);if(t0)drive(s);if(s>=TE)close();if(!end)raf=requestAnimationFrame(tick)}
- const mov=()=>fetch("media/intro_drive.mp4").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{vd.onloadeddata=ok;vd.onerror=no;vd.src=URL.createObjectURL(b);vd.load();setTimeout(ok,1500)})).catch(()=>{vd.style.display="none"});
- const pic=u=>{const i=new Image();i.src=u;return i.decode()};
- mov();Promise.all([...[...S.querySelectorAll("img")].map(i=>i.decode()),pic("media/intro_parts.webp")]).then(()=>{if(!end&&man===null){t0=performance.now();start()}},()=>man===null&&setTimeout(close,900));
- I.addEventListener("click",e=>{e.stopPropagation();close()});
- /* проверка кадров: __intro(секунда) */
- window.__introT={end:TE,marks:[[0,"Плата и контур Ламбы"],...PT.map((p,k)=>[P0+k*PS,p[0]]),[TI,"Запуск, фары"],[TS,"Едет по трассе к нам"],[TL-.2,"Логотип внизу"],[TX,"Вспышка фар и меню"]]};
- window.__intro=s=>{cancelAnimationFrame(raf);if(man===null){man=s;if(!t0){t0=1;start()}A.forEach(a=>a.pause())}A.forEach(a=>a.currentTime=s*1000);if(s<TS+.35)board(s+.4,s);if(vd.readyState>0){vd.pause();const v=cl(s-TS+.3,0,DR);if(Math.abs(vd.currentTime-v)>.012&&!vd.seeking)vd.currentTime=v}};
- raf=requestAnimationFrame(tick);
+  an(lg.firstChild,[{backgroundPosition:"160% 0,0 0"},{backgroundPosition:"-60% 0,0 0"}],.8,TL+.3,"ease-in-out");
+  I.querySelectorAll(".z-hl").forEach(h=>an(h,[{opacity:0,transform:"scale(.4)"},{opacity:.95,transform:"scale(1)",offset:.12},{opacity:.12,transform:"scale(.6)",offset:.3},{opacity:.95,transform:"scale(1.1)",offset:.42},{opacity:.3,transform:"scale(.7)",offset:.62},{opacity:.3,transform:"scale(.7)",offset:.78},{opacity:1,transform:"scale(3.4)"}],TE-TL,TL));
+  setTimeout(()=>{if(!end)try{Telegram.WebApp.HapticFeedback.impactOccurred("heavy")}catch(e){}},TL*1e3);
+  setTimeout(close,TE*1e3)}
+ vd.onplaying=go;vd.onerror=close;I.addEventListener("click",e=>{e.stopPropagation();close()});
+ setTimeout(()=>{if(!on)close()},WAIT);
+ window.__iv.then(b=>{if(!b)return close();if(end)return;vd.oncanplaythrough=()=>{vd.oncanplaythrough=null;if(!end){const p=vd.play();p&&p.catch(close)}};vd.src=URL.createObjectURL(b);vd.load()});
 })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3097,6 +3032,7 @@ try{applyTheme(localStorage.getItem("aq_th"))}catch(e){applyTheme()}</script>
  <p class="note">Прототип: Автоквиз из канала и GTA 6. Названия машин в GTA — игровые, сходство с реальными — по мнению фанатов.</p>
 </div>
 <div class="qdlg" id="qdlg" role="dialog" aria-modal="true" aria-labelledby="qdt"><div class="qdb"><h3 id="qdt">Выйти в меню?</h3><p>Заезд прервётся. Опыт за уже отвеченные вопросы останется в карьере.</p><div class="qdr"><button class="pb co" id="qyes"><span>Выйти</span></button><button class="pb cs" id="qno"><span>Играть дальше</span></button></div></div></div>
+<div class="qdlg" id="inst" role="dialog" aria-modal="true" aria-labelledby="inh"><div class="qdb"><img src="icon-192.png" alt="" width="84" height="84" style="display:block;margin:0 auto 10px;border-radius:20px"><h3 id="inh">Установить игру на телефон?</h3><p id="inp"></p><div class="qdr"><button class="pb co" id="iny"><span>Да, установить</span></button><button class="pb cs" id="inn"><span>Не сейчас</span></button></div></div></div>
 <form name="oshibka" method="POST" data-netlify="true" hidden><input name="nomer"><input name="vopros"><input name="otvet"></form>
 <div class="toast" id="toast"></div>
 <div class="banner" id="banner"></div>
@@ -3629,7 +3565,7 @@ function paintSettings(){const on=!!PROF.reveal,pk=(PROF.peek||[]).length,lit=LI
  <h3 class="sst">Цвет приложения</h3><div class="thm" role="group" aria-label="Цвет приложения">${[["neon","Неон"],["steel","Сталь"],["camo","Камуфляж"],["graph","Графит"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${thm()===k}"><i></i>${n}</button>`).join("")}</div>
  <h3 class="sst">Цвет огней</h3>${sg("lit",3,[["mix","В тон",gry()?"#5a5b60,#a5a8af,#f0f1f4":camo()?"#5fa83a,#a9cf4a,#f0c040":steel()?"#2f6fd6,#4aa8ff,#9fe0ff":"#b45cff,#ff4fd8,#35d6ff,#ffc93d"],["fire","Огонь","#ff3b30,#ff8a1a,#ffd23d"],["ice","Лёд","#3a7bff,#35d6ff,#d5f6ff"],["acid","Кислота","#23d160,#8dff3d,#e6ff4a"],["vio","Фиалка","#7b2ff7,#b45cff,#ff5ac8"],["ash","Пепел","#55565c,#a5a8af,#f0f1f4"]],lit)}
  <h3 class="sst">Скорость движения</h3>${sg("spd",4,[[0,"Стоп"],[.6,"Тихо"],[1,"Норма"],[1.6,"Газ"]],MSPD)}
- <h3 class="sst">Игра</h3>
+ ${canInst()?`<h3 class="sst">Игра на телефоне</h3><button class="tgl" id="insb"><span class="tl">Установить на экран телефона</span><span>›</span></button>`:""}<h3 class="sst">Игра</h3>
  <button class="tgl ${PROF.snd!==false?"on":""}" id="snd" role="switch" aria-checked="${PROF.snd!==false}"><span class="tl">Звук</span><span class="sw"><i></i></span></button>
  <button class="tgl ${on?"on":""}" id="rv" role="switch" aria-checked="${on}"><span class="tl">Показывать правильный ответ после ошибки</span><span class="sw"><i></i></span></button>
  <details class="why"><summary>Что меняет показ ответа</summary><div class="expl"><p><b>Выключено:</b> ответ не подсказываем. Вопрос вернётся в следующих заездах, и за него ещё можно получить очки.</p><p><b>Включено:</b> ответ видно сразу, но вопрос больше не выпадет и не засчитается в теме, золото в ней получить будет нельзя.</p>${pk?`<p>Подсмотрено вопросов: ${pk}</p>`:""}</div></details>
@@ -3657,6 +3593,29 @@ async function startRun(mode){MODE=mode;let L=left(mode==="free"?[...AUTO,...new
  audio();goS();hud();render()}
 (function(){const f=()=>{const h=((window.visualViewport&&visualViewport.height)||innerHeight)-(NLB&&innerHeight>=680?44:0);document.documentElement.style.setProperty("--vh",Math.round(h)+"px")};f();addEventListener("resize",f);window.visualViewport&&visualViewport.addEventListener("resize",f)})();
 paintStart();hud();
+/* ---- установка на экран телефона ---- */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),INAPP=/; wv\)|Telegram|Instagram|FBAN|FBAV/.test(UA)||(IOS&&!/Safari\//.test(UA));
+const isApp=()=>matchMedia("(display-mode:standalone)").matches||matchMedia("(display-mode:fullscreen)").matches||navigator.standalone===true;
+const instLS=v=>{try{if(v===undefined)return localStorage.getItem("aq_inst");localStorage.setItem("aq_inst",v)}catch(e){return null}};
+function canInst(){const w=TG();if(window.claude||isApp())return false;if(w)return !!(w.addToHomeScreen&&w.isVersionAtLeast&&w.isVersionAtLeast("8.0"));return !!window.__bip||IOS||AND}
+function askInst(){const w=TG(),y=$("iny"),P=$("inp"),say=(t,b)=>{P.innerHTML=t;y.firstElementChild.textContent=b},off=()=>$("inst").classList.remove("on");
+ $("inn").onclick=()=>{instLS(String(Date.now()));off()};
+ if(w||window.__bip){say("Иконка «АвтоЗамес» появится на экране, и игра будет открываться одним нажатием.","Да, установить");
+  y.onclick=async()=>{off();if(w){instLS(String(Date.now()));w.addToHomeScreen();return}const e=window.__bip;window.__bip=null;if(!e)return;try{e.prompt();const r=await e.userChoice;instLS(r.outcome==="accepted"?"done":String(Date.now()))}catch(x){}}}
+ else if(AND&&INAPP){say("Для установки нужен Chrome. Нажмите кнопку, и игра откроется в нём. Если не открылась: меню ⋮ вверху и «Открыть в Chrome».","Открыть в Chrome");
+  y.onclick=()=>{instLS(String(Date.now()));off();location.href="intent://"+location.host+location.pathname+location.search+"#Intent;scheme=https;package=com.android.chrome;end"}}
+ else if(IOS){say(INAPP?"Откройте эту ссылку в Safari, затем «Поделиться» и «На экран „Домой“».":"Нажмите «Поделиться» (квадрат со стрелкой, бывает под кнопкой •••), затем «На экран „Домой“» и «Добавить».","Понятно");y.onclick=()=>{instLS(String(Date.now()));off()}}
+ else{say("Нажмите ⋮ вверху справа.<br><b>1.</b> Есть пункт «Открыть в Chrome»? Нажмите его.<br><b>2.</b> Снова ⋮ и «Добавить на главный экран» или «Установить».","Понятно");y.onclick=()=>{instLS(String(Date.now()));off()}}
+ $("inst").classList.add("on")}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#insb"))askInst()});
+(()=>{const v=instLS();if(v==="done"||(v&&Date.now()-v<7*864e5)||!canInstLater())return;
+ function canInstLater(){return !window.claude&&!isApp()}
+ let calm=0,tgs=0;const t=setInterval(()=>{if(isApp()||instLS()!==null&&instLS()!==v)return clearInterval(t);const w=TG();
+  if(w&&!tgs&&canInst()){tgs=1;try{w.checkHomeScreenStatus(s=>{tgs=s==="missed"||s==="unknown"?2:3})}catch(e){tgs=3}}
+  if(!w&&/tgWebApp/.test(location.hash))return;
+  const now=!w&&(IOS||(AND&&INAPP)),ok=w?tgs===2:now||!!window.__bip||(AND&&performance.now()>35e3);
+  if(!ok||document.querySelector(".qdlg.on,#intro")||(started&&!(now&&MODE==="intro"&&i===0&&!document.querySelector("#next.on")))){calm=0;return}
+  if(++calm>=2){clearInterval(t);askInst()}},700)})();
 /* ---- настройки ссылок: имя бота без @ и короткое имя приложения из BotFather ---- */
 const CFG={bot:"avtozames_quiz_bot",app:"quiz"};
 /* ---- старт: вызов от друга → разминка новичка → меню ---- */
@@ -3671,7 +3630,7 @@ function introEnd(){const gift=!PROF.intro;if(gift){PROF.intro=1;PROF.xp+=500;PR
  $("stage").innerHTML=`<div class="card"><div class="in end"><h2>${gift?"Ключи твои!":"Разогрелся!"}</h2><p class="big">${runOK} из ${Q.length} верно${gift?` · <b>+500${ZM} в подарок</b>`:""}</p>
  <div class="tplate"><p>${RANKS[rankOf(PROF.xp)][1]} · ${fmt(wal())}${ZM}</p>${rankBar()}</div>
  <p class="hint">Замесы: это твоё звание и подсказки 50/50. Пять верных в день дают ещё 300.${n?` До звания «${n[1]}» рукой подать.`:""}</p>
- <div class="modes">${PB("again","co","Первый заезд")}${PB("menu","cs","В меню")}</div></div></div>`;
+ <div class="modes">${PB("again","co","Первый заезд")}${canInst()?PB("insb","cp","Установить игру"):""}${PB("menu","cs","В меню")}</div></div></div>`;
  $("again").onclick=()=>startRun("free");$("menu").onclick=showMenu}
 /* ---- вызов другу: в ссылке лежат счёт, имя и номера тех же вопросов ---- */
 const b64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
