@@ -3621,12 +3621,19 @@ function canInst(){const w=TG();if(window.claude||isApp())return false;if(w)retu
 function askInst(){const w=TG(),y=$("iny"),P=$("inp"),say=(t,b)=>{P.innerHTML=t;y.firstElementChild.textContent=b},off=()=>$("inst").classList.remove("on");
  $("inn").onclick=()=>{instLS(String(Date.now()));off()};
  if(w||window.__bip){say("Иконка «АвтоЗамес» появится на экране, и игра будет открываться одним нажатием.","Да, установить");
-  y.onclick=async()=>{off();if(w){instLS(String(Date.now()));w.addToHomeScreen();return}const e=window.__bip;window.__bip=null;if(!e)return;try{e.prompt();const r=await e.userChoice;instLS(r.outcome==="accepted"?"done":String(Date.now()))}catch(x){}}}
+  y.onclick=async()=>{off();if(w){tgAdd(w);return}const e=window.__bip;window.__bip=null;if(!e)return;try{e.prompt();const r=await e.userChoice;instLS(r.outcome==="accepted"?"done":String(Date.now()))}catch(x){}}}
  else if(AND&&INAPP){say("Для установки нужен Chrome. Нажмите кнопку, и игра откроется в нём. Если не открылась: меню ⋮ вверху и «Открыть в Chrome».","Открыть в Chrome");
   y.onclick=()=>{instLS(String(Date.now()));off();location.href="intent://"+location.host+location.pathname+location.search+"#Intent;scheme=https;package=com.android.chrome;end"}}
  else if(IOS){say(INAPP?"Откройте эту ссылку в Safari, затем «Поделиться» и «На экран „Домой“».":"Нажмите «Поделиться» (квадрат со стрелкой, бывает под кнопкой •••), затем «На экран „Домой“» и «Добавить».","Понятно");y.onclick=()=>{instLS(String(Date.now()));off()}}
  else{say("Нажмите ⋮ вверху справа.<br><b>1.</b> Есть пункт «Открыть в Chrome»? Нажмите его.<br><b>2.</b> Снова ⋮ и «Добавить на главный экран» или «Установить».","Понятно");y.onclick=()=>{instLS(String(Date.now()));off()}}
  $("inst").classList.add("on")}
+/* Telegram: просим иконку, потом проверяем, появилась ли; если телефон запретил ярлыки, говорим, где включить */
+function tgAdd(w){let fin=false;const y=$("iny"),good=()=>{if(fin)return;fin=true;instLS("done");$("inst").classList.remove("on");try{w.offEvent("homeScreenAdded",good)}catch(e){}banner("Готово! Иконка на экране телефона")};
+ const help=()=>{if(fin||IOS||started&&!document.querySelector("#stage .end"))return;fin=true;$("inp").innerHTML="Иконка не появилась? Скорее всего, телефон запрещает Telegram создавать ярлыки.<br><b>1.</b> Настройки телефона → Приложения → Telegram.<br><b>2.</b> «Другие разрешения» → «Ярлыки рабочего стола» → разрешить.<br><b>3.</b> Вернитесь сюда и нажмите «Повторить».";
+  y.firstElementChild.textContent="Повторить";y.onclick=()=>{$("inst").classList.remove("on");tgAdd(w)};$("inn").onclick=()=>{instLS(String(Date.now()));$("inst").classList.remove("on")};$("inst").classList.add("on")};
+ instLS(String(Date.now()));try{w.onEvent("homeScreenAdded",good)}catch(e){}
+ try{w.addToHomeScreen()}catch(e){return help()}
+ setTimeout(()=>{if(fin)return;let a=false;try{w.checkHomeScreenStatus(x=>{a=true;x==="added"?good():help()})}catch(e){}setTimeout(()=>{if(!a)help()},1500)},9000)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#insb"))askInst()});
 (()=>{const v=instLS();if(v==="done"||(v&&Date.now()-v<7*864e5)||!canInstLater())return;
  function canInstLater(){return !window.claude&&!isApp()}
