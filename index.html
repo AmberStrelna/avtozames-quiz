@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>АвтоЗамес Квиз</title>
-<link rel="manifest" href="manifest3.webmanifest">
+<link rel="manifest" href="manifest4.webmanifest">
 <link rel="icon" href="icon2-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon2.png">
 <meta name="theme-color" content="#121016">
@@ -3594,7 +3594,7 @@ function paintSettings(){const on=!!PROF.reveal,pk=(PROF.peek||[]).length,lit=LI
  <h3 class="sst">Цвет приложения</h3><div class="thm" role="group" aria-label="Цвет приложения">${[["neon","Неон"],["steel","Сталь"],["camo","Камуфляж"],["graph","Графит"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${thm()===k}"><i></i>${n}</button>`).join("")}</div>
  <h3 class="sst">Цвет огней</h3>${sg("lit",3,[["mix","В тон",gry()?"#5a5b60,#a5a8af,#f0f1f4":camo()?"#5fa83a,#a9cf4a,#f0c040":steel()?"#2f6fd6,#4aa8ff,#9fe0ff":"#b45cff,#ff4fd8,#35d6ff,#ffc93d"],["fire","Огонь","#ff3b30,#ff8a1a,#ffd23d"],["ice","Лёд","#3a7bff,#35d6ff,#d5f6ff"],["acid","Кислота","#23d160,#8dff3d,#e6ff4a"],["vio","Фиалка","#7b2ff7,#b45cff,#ff5ac8"],["ash","Пепел","#55565c,#a5a8af,#f0f1f4"]],lit)}
  <h3 class="sst">Скорость движения</h3>${sg("spd",4,[[0,"Стоп"],[.6,"Тихо"],[1,"Норма"],[1.6,"Газ"]],MSPD)}
- ${canInst()?`<h3 class="sst">Игра на телефоне</h3><button class="tgl" id="insb"><span class="tl">Установить на экран телефона</span><span>›</span></button>`:""}<h3 class="sst">Игра</h3><p class="hint" id="ver">Версия 28.12-12</p>
+ ${canInst()?`<h3 class="sst">Игра на телефоне</h3><button class="tgl" id="insb"><span class="tl">Установить на экран телефона</span><span>›</span></button>`:""}<h3 class="sst">Игра</h3><p class="hint" id="ver">Версия 28.12-13</p>
  <button class="tgl ${PROF.snd!==false?"on":""}" id="snd" role="switch" aria-checked="${PROF.snd!==false}"><span class="tl">Звук</span><span class="sw"><i></i></span></button>
  <button class="tgl ${on?"on":""}" id="rv" role="switch" aria-checked="${on}"><span class="tl">Показывать правильный ответ после ошибки</span><span class="sw"><i></i></span></button>
  <details class="why"><summary>Что меняет показ ответа</summary><div class="expl"><p><b>Выключено:</b> ответ не подсказываем. Вопрос вернётся в следующих заездах, и за него ещё можно получить очки.</p><p><b>Включено:</b> ответ видно сразу, но вопрос больше не выпадет и не засчитается в теме, золото в ней получить будет нельзя.</p>${pk?`<p>Подсмотрено вопросов: ${pk}</p>`:""}</div></details>
