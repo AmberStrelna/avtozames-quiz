@@ -3616,7 +3616,7 @@ paintStart();hud();
 /* ---- установка на экран телефона ---- */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),INAPP=/; wv\)|Telegram|Instagram|FBAN|FBAV/.test(UA)||(IOS&&!/Safari\//.test(UA));
 const isApp=()=>matchMedia("(display-mode:standalone)").matches||matchMedia("(display-mode:fullscreen)").matches||navigator.standalone===true;
-const instLS=v=>{try{if(v===undefined)return localStorage.getItem("aq_inst");localStorage.setItem("aq_inst",v)}catch(e){return null}};
+const instLS=v=>{try{if(v===undefined)return localStorage.getItem("aq_inst2");localStorage.setItem("aq_inst2",v)}catch(e){return null}};
 function canInst(){const w=TG();if(window.claude||isApp())return false;if(w)return !!(w.addToHomeScreen&&w.isVersionAtLeast&&w.isVersionAtLeast("8.0"));return !!window.__bip||IOS||AND}
 function askInst(){const w=TG(),y=$("iny"),P=$("inp"),say=(t,b)=>{P.innerHTML=t;y.firstElementChild.textContent=b},off=()=>$("inst").classList.remove("on");
  $("inn").onclick=()=>{instLS(String(Date.now()));off()};
@@ -3629,13 +3629,13 @@ function askInst(){const w=TG(),y=$("iny"),P=$("inp"),say=(t,b)=>{P.innerHTML=t;
  $("inst").classList.add("on")}
 /* Telegram: просим иконку, потом проверяем, появилась ли; если телефон запретил ярлыки, говорим, где включить */
 function tgAdd(w){let fin=false;const y=$("iny"),good=()=>{if(fin)return;fin=true;instLS("done");$("inst").classList.remove("on");try{w.offEvent("homeScreenAdded",good)}catch(e){}banner("Готово! Иконка на экране телефона")};
- const help=()=>{if(fin||IOS||started&&!document.querySelector("#stage .end"))return;fin=true;$("inp").innerHTML="Иконка не появилась? Скорее всего, телефон запрещает Telegram создавать ярлыки.<br><b>1.</b> Настройки телефона → Приложения → Telegram.<br><b>2.</b> «Другие разрешения» → «Ярлыки рабочего стола» → разрешить.<br><b>3.</b> Вернитесь сюда и нажмите «Повторить».";
+ const help=()=>{if(fin||IOS||started&&!document.querySelector("#stage .end"))return;fin=true;$("inp").innerHTML="Иконка не появилась? Скорее всего, телефон запрещает Telegram создавать ярлыки.<br><b>1.</b> Настройки телефона → Приложения → Telegram.<br><b>2.</b> «Другие разрешения» → «Ярлыки рабочего стола» → «Всегда разрешать».<br><b>3.</b> Вернитесь сюда и нажмите «Повторить».";
   y.firstElementChild.textContent="Повторить";y.onclick=()=>{$("inst").classList.remove("on");tgAdd(w)};$("inn").onclick=()=>{instLS(String(Date.now()));$("inst").classList.remove("on")};$("inst").classList.add("on")};
- instLS(String(Date.now()));try{w.onEvent("homeScreenAdded",good)}catch(e){}
+ instLS("1");try{w.onEvent("homeScreenAdded",good);w.onEvent("homeScreenFailed",help)}catch(e){}
  try{w.addToHomeScreen()}catch(e){return help()}
- setTimeout(()=>{if(fin)return;let a=false;try{w.checkHomeScreenStatus(x=>{a=true;x==="added"?good():help()})}catch(e){}setTimeout(()=>{if(!a)help()},1500)},9000)}
+ setTimeout(()=>{if(fin)return;let a=false;try{w.checkHomeScreenStatus(x=>{a=true;x==="added"?good():help()})}catch(e){}setTimeout(()=>{if(!a)help()},1500)},6000)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#insb"))askInst()});
-(()=>{const v=instLS();if(v==="done"||(v&&Date.now()-v<7*864e5)||!canInstLater())return;
+(()=>{const v=instLS();if(v==="done"||(v&&Date.now()-v<3*864e5)||!canInstLater())return;
  function canInstLater(){return !window.claude&&!isApp()}
  let calm=0,tgs=0;const t=setInterval(()=>{if(isApp()||instLS()!==null&&instLS()!==v)return clearInterval(t);const w=TG();
   if(w&&!tgs&&canInst()){tgs=1;try{w.checkHomeScreenStatus(s=>{tgs=s==="missed"||s==="unknown"?2:3})}catch(e){tgs=3}}
