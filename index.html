@@ -2958,6 +2958,15 @@ html.nlb:not(#z):not(#y) .gsb{padding-bottom:74px!important}
 @keyframes pw{to{opacity:1}}
 </style>
 <style id="bigpic">
+/* низ экрана вопроса целиком под ответы; 50/50 в строке вопроса */
+body.open #stage{--nb:calc(var(--cw) * .04)}
+body.open #stage.rn{padding-bottom:2px!important}
+body.open #stage.rn.ans{padding-bottom:calc(var(--nb) + var(--nh) + 8px)!important}
+body.open #stage.rn .h50:not(.rep){position:static!important;transform:none!important;width:auto!important;max-width:none!important;height:28px!important;margin:-3px 0;padding:0 11px!important;font-size:12px!important;border-radius:5px;background:linear-gradient(180deg,var(--mt3),var(--mt4))!important;box-shadow:inset 0 0 0 1px var(--mt1)!important;filter:none!important;flex:none}
+body.open #stage.rn .h50:not(.rep) .mpl{display:none}body.open #stage.rn .h50.hid{display:none}
+body.open #stage.rn .h50:not(.rep):disabled{opacity:.5}
+body.open #stage .qbox .q{font-size:calc(var(--iw) * .06 * (.4 + .6 * var(--qfs,var(--fs))) * var(--qs,1))}
+#stage.ans .opt .fi{transition:none!important}
 body.run header{display:none!important}
 body.run #stage>.card.qc::after{border-image-width:calc(var(--iw)*.05) calc(var(--iw)*.045) calc(var(--iw)*.045)!important}
 body.run #stage>.card.qc>.in{padding:calc(var(--iw)*.05 - 5px) calc(var(--iw)*.045 - 5px) calc(var(--iw)*.045 - 5px)!important}
@@ -3722,11 +3731,20 @@ else setTimeout(boot,6000); /* облако не ответило: не держ
   for(const [p,fs] of [[1,[1,.94,.88,.82,.78,.74,.7]],[.94,[.76,.7]],[.88,[.76,.7]],[.82,[.76,.7]],[.76,[.76,.7]],[.7,[.76,.7]],[.6,[.74,.68]],[.5,[.72,.66]],[.4,[.7,.62,.56]]]){
    const h=Math.round(full*p);st.style.setProperty("--ph",h+"px");st.style.setProperty("--pw",Math.round(Math.min(iw,Math.max(iw*.62,(h-iw*.09)*r+iw*.09)))+"px");for(const f of fs){st.style.setProperty("--fs",f);if(ok())return true}}
   return false}
+ const V=(k,v)=>st.style.setProperty(k,v),G=k=>parseFloat(st.style.getPropertyValue(k))||0;
+ /* свободное место отдаём сначала ответам, потом фото, остаток снова ответам */
+ function grow(){const qc=st.querySelector(".qc"),iw=st.clientWidth,q=+qc.dataset.r||1,cap=Math.min(iw*1.12,iw*(.91/q+.09)*1.17);
+  const up=(k,step,max,u,after)=>{let v=G(k);while(v+step<=max){V(k,(v+step)+u);after&&after(v+step);if(!ok()){V(k,v+u);after&&after(v);return}v+=step}};
+  up("--fs",.03,1,"");up("--ph",3,cap,"px",h=>V("--pw",Math.round(Math.min(iw,Math.max(iw*.62,(h-iw*.09)*q+iw*.09)))+"px"));up("--fs",.03,1.65,"")}
  function fit(){st.classList.remove("scr");if(!st.querySelector(".opts")){st.classList.remove("rn");st.style.removeProperty("--fs");return}
+  /* после ответа фото и вопрос не двигаются: ужимаются только ответы, под ними встаёт «Дальше» */
+  if(st.classList.contains("ans")&&st.classList.contains("rn")&&G("--ph")){let f=G("--fs")||1;if(!G("--qfs"))V("--qfs",f);while(f>.5&&!ok()){f-=.03;V("--fs",f)}return}
+  st.style.removeProperty("--qfs");
   st.classList.add("rn");st.style.setProperty("--qs",1);if(!pick())st.classList.add("scr");
   /* лишняя короткая строка: чуть меньше шрифт, и вопрос ложится ровнее */
   const q=st.querySelector(".q"),ln=()=>Math.round(q.offsetHeight/parseFloat(getComputedStyle(q).lineHeight)),n0=ln();
   if(n0>1){let done=false;for(const k of [.97,.94,.91,.88]){st.style.setProperty("--qs",k);if(ln()<n0){done=true;break}}if(!done)st.style.setProperty("--qs",1);else pick()}
+  grow();
   st.querySelectorAll("img.fg").forEach(im=>{if(im.complete&&im.naturalWidth){im.classList.remove("cover");fitPic(im)}})}
  let busy=false;const run=()=>{if(busy)return;busy=true;fit();mo.takeRecords();busy=false};
  const mo=new MutationObserver(run);mo.observe(st,{childList:true,attributes:true,attributeFilter:["class"]});
