@@ -2958,6 +2958,8 @@ html.nlb:not(#z):not(#y) .gsb{padding-bottom:74px!important}
 @keyframes pw{to{opacity:1}}
 </style>
 <style id="bigpic">
+#insm{display:none;position:absolute;left:50%;bottom:calc(var(--cw) * .014);transform:translateX(-50%);z-index:14;align-items:center;gap:7px;height:34px;padding:0 16px;border:0;cursor:pointer;white-space:nowrap;font:800 13.5px/1 "Exo 2",sans-serif;color:#1d1300;background:linear-gradient(180deg,#ffe07a,#ffb52a);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
+#insm.on{display:flex}#insm:active{filter:brightness(1.12)}body.moving #insm,body.open #insm,body.run #insm{display:none}
 /* низ экрана вопроса целиком под ответы; 50/50 в строке вопроса */
 body.open #stage{--nb:calc(var(--cw) * .04)}
 body.open #stage.rn{padding-bottom:2px!important}
@@ -3627,6 +3629,12 @@ function askInst(){const w=TG(),y=$("iny"),P=$("inp"),say=(t,b)=>{P.innerHTML=t;
  else if(IOS){say(INAPP?"Откройте эту ссылку в Safari, затем «Поделиться» и «На экран „Домой“».":"Нажмите «Поделиться» (квадрат со стрелкой, бывает под кнопкой •••), затем «На экран „Домой“» и «Добавить».","Понятно");y.onclick=()=>{instLS(String(Date.now()));off()}}
  else{say("Нажмите ⋮ вверху справа.<br><b>1.</b> Есть пункт «Открыть в Chrome»? Нажмите его.<br><b>2.</b> Снова ⋮ и «Добавить на главный экран» или «Установить».","Понятно");y.onclick=()=>{instLS(String(Date.now()));off()}}
  $("inst").classList.add("on")}
+/* кнопка установки в главном меню: видна, пока иконки нет на экране */
+(()=>{const b=document.createElement("button");b.id="insm";b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Установить на телефон</span>';
+ b.onclick=()=>askInst();$("app").appendChild(b);let st="";
+ const chk=()=>{const w=TG();if(w&&w.checkHomeScreenStatus&&canInst())try{w.checkHomeScreenStatus(x=>{st=x})}catch(e){}};
+ const upd=()=>{const w=TG();b.classList.toggle("on",canInst()&&(w?st!=="added":instLS()!=="done")&&!!document.querySelector("#stage .end.menu"))};
+ setInterval(upd,600);setInterval(chk,5000);setTimeout(chk,1500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})})();
 /* Telegram: просим иконку, потом проверяем, появилась ли; если телефон запретил ярлыки, говорим, где включить */
 function tgAdd(w){let fin=false;const y=$("iny"),good=()=>{if(fin)return;fin=true;instLS("done");$("inst").classList.remove("on");try{w.offEvent("homeScreenAdded",good)}catch(e){}banner("Готово! Иконка на экране телефона")};
  const help=()=>{if(fin||IOS||started&&!document.querySelector("#stage .end"))return;fin=true;$("inp").innerHTML="Иконка не появилась? Скорее всего, телефон запрещает Telegram создавать ярлыки.<br><b>1.</b> Настройки телефона → Приложения → Telegram.<br><b>2.</b> «Другие разрешения» → «Ярлыки рабочего стола» → «Всегда разрешать».<br><b>3.</b> Вернитесь сюда и нажмите «Повторить».";
@@ -3635,10 +3643,10 @@ function tgAdd(w){let fin=false;const y=$("iny"),good=()=>{if(fin)return;fin=tru
  try{w.addToHomeScreen()}catch(e){return help()}
  setTimeout(()=>{if(fin)return;let a=false;try{w.checkHomeScreenStatus(x=>{a=true;x==="added"?good():help()})}catch(e){}setTimeout(()=>{if(!a)help()},1500)},6000)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#insb"))askInst()});
-(()=>{const v=instLS();if(v==="done"||(v&&Date.now()-v<3*864e5)||!canInstLater())return;
+(()=>{const v=instLS();const tgw=/tgWebApp/.test(location.hash)||!!TG();if((v==="done"&&!tgw)||(v&&v!=="done"&&Date.now()-v<3*864e5)||!canInstLater())return;
  function canInstLater(){return !window.claude&&!isApp()}
  let calm=0,tgs=0;const t=setInterval(()=>{if(isApp()||instLS()!==null&&instLS()!==v)return clearInterval(t);const w=TG();
-  if(w&&!tgs&&canInst()){tgs=1;try{w.checkHomeScreenStatus(s=>{tgs=s==="missed"||s==="unknown"?2:3})}catch(e){tgs=3}}
+  if(w&&!tgs&&canInst()){tgs=1;try{w.checkHomeScreenStatus(s=>{tgs=s==="missed"||(s==="unknown"&&v!=="done")?2:3})}catch(e){tgs=3}}
   if(!w&&/tgWebApp/.test(location.hash))return;
   const now=!w&&(IOS||(AND&&INAPP)),ok=w?tgs===2:now||!!window.__bip||(AND&&performance.now()>35e3);
   if(!ok||document.querySelector(".qdlg.on,#intro")||(started&&!(now&&MODE==="intro"&&i===0&&!document.querySelector("#next.on")))){calm=0;return}
