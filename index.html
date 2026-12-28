@@ -3594,7 +3594,7 @@ function paintSettings(){const on=!!PROF.reveal,pk=(PROF.peek||[]).length,lit=LI
  <h3 class="sst">Цвет приложения</h3><div class="thm" role="group" aria-label="Цвет приложения">${[["neon","Неон"],["steel","Сталь"],["camo","Камуфляж"],["graph","Графит"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${thm()===k}"><i></i>${n}</button>`).join("")}</div>
  <h3 class="sst">Цвет огней</h3>${sg("lit",3,[["mix","В тон",gry()?"#5a5b60,#a5a8af,#f0f1f4":camo()?"#5fa83a,#a9cf4a,#f0c040":steel()?"#2f6fd6,#4aa8ff,#9fe0ff":"#b45cff,#ff4fd8,#35d6ff,#ffc93d"],["fire","Огонь","#ff3b30,#ff8a1a,#ffd23d"],["ice","Лёд","#3a7bff,#35d6ff,#d5f6ff"],["acid","Кислота","#23d160,#8dff3d,#e6ff4a"],["vio","Фиалка","#7b2ff7,#b45cff,#ff5ac8"],["ash","Пепел","#55565c,#a5a8af,#f0f1f4"]],lit)}
  <h3 class="sst">Скорость движения</h3>${sg("spd",4,[[0,"Стоп"],[.6,"Тихо"],[1,"Норма"],[1.6,"Газ"]],MSPD)}
- ${canInst()?`<h3 class="sst">Игра на телефоне</h3><button class="tgl" id="insb"><span class="tl">Установить на экран телефона</span><span>›</span></button>`:""}<h3 class="sst">Игра</h3><p class="hint" id="ver">Версия 28.12-13</p>
+ ${canInst()?`<h3 class="sst">Игра на телефоне</h3><button class="tgl" id="insb"><span class="tl">Установить на экран телефона</span><span>›</span></button>`:""}<h3 class="sst">Игра</h3><p class="hint" id="ver">Версия 28.12-14</p>
  <button class="tgl ${PROF.snd!==false?"on":""}" id="snd" role="switch" aria-checked="${PROF.snd!==false}"><span class="tl">Звук</span><span class="sw"><i></i></span></button>
  <button class="tgl ${on?"on":""}" id="rv" role="switch" aria-checked="${on}"><span class="tl">Показывать правильный ответ после ошибки</span><span class="sw"><i></i></span></button>
  <details class="why"><summary>Что меняет показ ответа</summary><div class="expl"><p><b>Выключено:</b> ответ не подсказываем. Вопрос вернётся в следующих заездах, и за него ещё можно получить очки.</p><p><b>Включено:</b> ответ видно сразу, но вопрос больше не выпадет и не засчитается в теме, золото в ней получить будет нельзя.</p>${pk?`<p>Подсмотрено вопросов: ${pk}</p>`:""}</div></details>
@@ -3644,6 +3644,20 @@ async function packProf(){try{const d=new Blob([JSON.stringify({p:PROF,s:[...SEE
 /* пришли ставить: окно сразу, как только ушло интро; когда Chrome готов, в том же окне появляется кнопка */
 if(window.INST&&!isApp()&&!TG())(()=>{let shown=false;const t=setInterval(()=>{if(isApp()||instLS()==="done"){$("inst").classList.remove("on");return clearInterval(t)}if(document.getElementById("intro"))return;if(!shown){shown=true;return askInst()}if(window.__bip&&window.__askW&&$("inst").classList.contains("on")){window.__askW=false;askInst()}},500)})();
 addEventListener("appinstalled",()=>{instLS("done");$("inst").classList.remove("on");banner("Готово! Игра на экране телефона")});
+/* бонус за возвращение: не чаще чем через день (DAYS=2), растёт до 1000, после недели перерыва начинается сначала */
+(()=>{const DAYS=2,SUM=[300,500,700,1000];let nov=false,calm=0;
+ const dn=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
+ setInterval(()=>{if(MODE==="intro")nov=true;if(started||document.hidden||!PROF.intro||(/tgWebApp/.test(location.hash)&&!tgOk)||!document.querySelector("#stage .end.menu")||document.querySelector("#intro,#lvup,.qdlg.on")){calm=0;return}
+  if(++calm<2)return;const n=dn(),w=PROF.wb;
+  if(!w&&nov){PROF.wb={d:n,c:0};saveProf();return}
+  if(w&&w.d>n){w.d=n;saveProf();return}
+  if(w&&n-w.d<DAYS)return;
+  const long=!!w&&n-w.d>7,c=w&&!long?Math.min(w.c||0,SUM.length-1):0,g=SUM[c],nx=SUM[Math.min(c+1,SUM.length-1)];
+  PROF.wb={d:n,c:c+1};PROF.wal=wal()+g;saveProf();
+  const e=document.createElement("div");e.id="lvup";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label","Бонус за возвращение");
+  e.innerHTML=`<i class="rays"></i><div class="lvb"><img src="icon2-192.png" alt="" width="150" height="150" style="display:block;margin:0 auto 14px"><p class="lt" style="font-size:32px">${long?"Давно не виделись!":"С возвращением!"}</p><h2>Держи бонус на разгон</h2><p class="lg">+${fmt(g)}${ZM} в кошелёк</p><p class="ls">Загляни послезавтра: будет ещё ${fmt(nx)}${ZM}</p>${PB("lvok","co","Забираю")}</div>`;
+  document.body.appendChild(e);e.querySelector("#lvok").onclick=()=>{e.classList.add("bye");setTimeout(()=>{e.remove();lvSoon()},260);hud()};
+  fanfare();try{TG()&&TG().HapticFeedback.notificationOccurred("success")}catch(x){}},700)})();
 /* кнопка установки в главном меню: видна, пока иконки нет на экране */
 (()=>{const b=document.createElement("button");b.id="insm";b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Установить на телефон</span>';
  b.onclick=()=>askInst();$("app").appendChild(b);let st="";
@@ -3664,7 +3678,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#in
   if(w&&!tgs&&canInst()){tgs=1;try{w.checkHomeScreenStatus(s=>{window.HSS=s;tgs=s==="missed"?2:3})}catch(e){tgs=3}}
   if(!w&&/tgWebApp/.test(location.hash))return;
   const now=!w&&(IOS||(AND&&INAPP)),ok=w?tgs===2:now||!!window.__bip||(AND&&performance.now()>35e3);
-  if(!ok||document.querySelector(".qdlg.on,#intro")||(started&&!(now&&MODE==="intro"&&i===0&&!document.querySelector("#next.on")))){calm=0;return}
+  if(!ok||document.querySelector(".qdlg.on,#intro,#lvup")||(started&&!(now&&MODE==="intro"&&i===0&&!document.querySelector("#next.on")))){calm=0;return}
   if(++calm>=2){clearInterval(t);askInst()}},700)})();
 /* ---- настройки ссылок: имя бота без @ и короткое имя приложения из BotFather ---- */
 const CFG={bot:"avtozames_quiz_bot",app:"quiz"};
